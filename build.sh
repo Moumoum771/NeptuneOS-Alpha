@@ -35,4 +35,18 @@ fi
 
 echo
 echo "[BUILD] OTA download stage completed."
-echo "[BUILD] Next stage: Payload extraction."
+
+echo
+echo "[BUILD] Starting payload extraction..."
+
+bash "$PROJECT_DIR/engine/payload.sh"
+
+echo
+echo "[BUILD] Payload stage completed."
+echo
+echo "[BUILD] Starting Patch Engine..."
+
+bash "$PROJECT_DIR/engine/patch_engine.sh"
+
+echo "[BUILD] Patch Engine completed."
+echo "This is not a complete Build Engine."
