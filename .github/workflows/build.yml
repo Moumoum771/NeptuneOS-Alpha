@@ -72,7 +72,21 @@ jobs:
         run: |
           chmod +x build.sh
           chmod +x engine/downloader.py
+          chmod +x engine/common.sh
+          chmod +x engine/patch_engine.sh
+          chmod+x engine/payload.sh
+          
+      - name: Set up Go
+        uses: actions/setup-go@v6
+        with:
+          go-version: 'stable'
 
+      - name: Install payload-dumper-go
+        run: |
+          go install github.com/ssut/payload-dumper-go@latest
+          echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
+          payload-dumper-go --help
+          
       # Build
       - name: Run NeptuneOS Builder
         run: |
