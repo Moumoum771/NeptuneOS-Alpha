@@ -1,0 +1,10 @@
+workspace/downloads/
+workspace/payload/
+workspace/partitions/
+workspace/system/
+workspace/vendor/
+workspace/images/
+output/
+logs/
+*.part
+*.tmp
