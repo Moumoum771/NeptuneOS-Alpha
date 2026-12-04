@@ -68,12 +68,6 @@ jobs:
             lz4 \
             e2fsprogs
 
-      - name: Check tools
-        run: |
-          python3 --version
-          mkfs.erofs --version
-          df -h
-
       - name: Make scripts executable
         run: |
           chmod +x build.sh
