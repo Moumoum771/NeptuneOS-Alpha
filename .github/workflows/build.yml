@@ -74,7 +74,7 @@ jobs:
           chmod +x engine/downloader.py
           chmod +x engine/common.sh
           chmod +x engine/patch_engine.sh
-          chmod+x engine/payload.sh
+          chmod +x engine/payload.sh
           
       - name: Set up Go
         uses: actions/setup-go@v6
