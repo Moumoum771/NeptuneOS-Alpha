@@ -50,6 +50,7 @@ jobs:
 
       - name: Install build dependencies
         run: |
+<<<<<<< HEAD
           sudo apt-get update
           sudo apt-get install -y \
             build-essential \
@@ -65,6 +66,30 @@ jobs:
         run: |
           chmod +x build.sh engine/*.sh engine/*.py
 
+=======
+         sudo apt-get update
+         sudo apt-get install -y \
+         build-essential \
+         python3 python3-venv python3-pip \
+         curl wget unzip zip \
+         rsync jq \
+         erofs-utils \
+         android-sdk-libsparse-utils \
+         lz4 e2fsprogs f2fs-tools tree attr \
+         xz-utils liblzma-dev
+
+      - name: Make scripts executable
+        run: |
+          chmod +x build.sh
+          chmod +x engine/downloader.py
+          chmod +x engine/common.sh
+          chmod +x engine/patch_engine.sh
+          chmod +x engine/payload.sh
+          chmod +x engine/partition_manager.sh
+          chmod +x engine/filesystem.sh
+          
+          
+>>>>>>> ffb07aecc933c35341165fa4d3e65b32fb4551e7
       - name: Set up Go
         uses: actions/setup-go@v6
         with:
