@@ -43,7 +43,10 @@ bash "$PROJECT_DIR/engine/payload.sh"
 
 echo
 echo "[BUILD] Payload stage completed."
-echo
+
+echo "Start Partition Merge."
+bash "$PROJECT_DIR/engine/partition_manager.sh"
+
 echo "[BUILD] Starting Patch Engine..."
 
 bash "$PROJECT_DIR/engine/patch_engine.sh"

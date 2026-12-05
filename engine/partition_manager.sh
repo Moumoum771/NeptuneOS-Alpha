@@ -1,0 +1,266 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
+
+source "$PROJECT_DIR/config/device.conf"
+source "$PROJECT_DIR/config/merge.conf"
+source "$PROJECT_DIR/engine/common.sh"
+
+PARTITION_DIR="$WORKSPACE/partitions"
+MOUNT_DIR="${MOUNT_DIR:-$WORKSPACE/mounts}"
+RAW_IMAGE_DIR="${RAW_IMAGE_DIR:-$WORKSPACE/raw_images}"
+MANIFEST="$WORKSPACE/partition-merge-manifest.txt"
+
+mkdir -p "$PARTITION_DIR" "$MOUNT_DIR" "$RAW_IMAGE_DIR"
+mkdir -p "$MERGED_ROOT"
+
+neptune_log() {
+    echo "[PARTITIONS] $*"
+}
+
+die() {
+    echo "[PARTITIONS] ERROR: $*" >&2
+    exit 1
+}
+
+cleanup_mounts() {
+    local mountpoint
+
+    while IFS= read -r mountpoint; do
+        [[ -n "$mountpoint" ]] || continue
+        sudo umount "$mountpoint" 2>/dev/null || true
+    done < <(find "$MOUNT_DIR" -mindepth 1 -maxdepth 1 -type d 2>/dev/null | sort -r)
+}
+
+trap cleanup_mounts EXIT
+
+require_tools() {
+    local tool
+
+    for tool in mount umount blkid rsync find sort cmp sha256sum; do
+        command -v "$tool" >/dev/null 2>&1 ||
+            die "Required tool missing: $tool"
+    done
+}
+
+find_partition_image() {
+    local name="$1"
+    local candidate
+
+    for candidate in \
+        "$PARTITION_DIR/$name.img" \
+        "$PARTITION_DIR/$name.raw" \
+        "$PARTITION_DIR/$name"
+    do
+        if [[ -f "$candidate" ]]; then
+            printf '%s\n' "$candidate"
+            return 0
+        fi
+    done
+
+    return 1
+}
+
+is_android_sparse() {
+    local image="$1"
+    local magic
+
+    magic="$(od -An -tx1 -N4 "$image" | tr -d ' \n')"
+    [[ "$magic" == "3aff26ed" ]]
+}
+
+prepare_image() {
+    local image="$1"
+    local name="$2"
+    local raw_image="$image"
+
+    if is_android_sparse "$image"; then
+        command -v simg2img >/dev/null 2>&1 ||
+            die "simg2img is required for sparse image: $image"
+
+        raw_image="$RAW_IMAGE_DIR/$name.raw"
+
+        if [[ ! -s "$raw_image" || "$image" -nt "$raw_image" ]]; then
+            neptune_log "Converting Android sparse image: $name"
+            simg2img "$image" "$raw_image"
+        fi
+    fi
+
+    printf '%s\n' "$raw_image"
+}
+
+detect_filesystem() {
+    local image="$1"
+    local filesystem
+
+    filesystem="$(sudo blkid -p -o value -s TYPE "$image" 2>/dev/null || true)"
+
+    [[ -n "$filesystem" ]] || return 1
+
+    printf '%s\n' "$filesystem"
+}
+
+check_filesystem() {
+    local filesystem="$1"
+    local supported
+
+    for supported in "${SUPPORTED_FILESYSTEMS[@]}"; do
+        [[ "$filesystem" == "$supported" ]] && return 0
+    done
+
+    return 1
+}
+
+# Check for files that already exist in the destination.
+# Identical files are allowed. Different files cause a hard failure.
+check_conflicts() {
+    local source="$1"
+    local destination="$2"
+    local relative
+    local source_file
+    local destination_file
+    local conflicts=0
+
+    while IFS= read -r -d '' source_file; do
+        relative="${source_file#"$source"/}"
+        destination_file="$destination/$relative"
+
+        if [[ -e "$destination_file" || -L "$destination_file" ]]; then
+            if [[ -L "$source_file" || -L "$destination_file" ]]; then
+                if [[ ! -L "$source_file" || ! -L "$destination_file" ]] ||
+                   [[ "$(readlink "$source_file")" != "$(readlink "$destination_file")" ]]; then
+                    neptune_log "CONFLICT: $relative"
+                    conflicts=$((conflicts + 1))
+                fi
+            elif [[ -f "$source_file" && -f "$destination_file" ]]; then
+                if ! cmp -s "$source_file" "$destination_file"; then
+                    neptune_log "CONFLICT: $relative"
+                    conflicts=$((conflicts + 1))
+                fi
+            elif [[ -d "$source_file" && -d "$destination_file" ]]; then
+                :
+            else
+                neptune_log "CONFLICT: incompatible file types at $relative"
+                conflicts=$((conflicts + 1))
+            fi
+        fi
+    done < <(find "$source" -mindepth 1 -print0)
+
+    if (( conflicts > 0 )); then
+        die "$conflicts conflicting paths found while merging into $destination"
+    fi
+}
+
+extract_partition() {
+    local name="$1"
+    local destination_relative="$2"
+
+    local image
+    local raw_image
+    local filesystem
+    local mountpoint
+    local destination
+
+    image="$(find_partition_image "$name")" ||
+        die "Missing required partition image: $name"
+
+    neptune_log "Processing $name"
+
+    raw_image="$(prepare_image "$image" "$name")"
+
+    filesystem="$(detect_filesystem "$raw_image")" ||
+        die "Cannot identify filesystem in $name"
+
+    if ! check_filesystem "$filesystem"; then
+        die "Unsupported filesystem '$filesystem' in $name"
+    fi
+
+    neptune_log "$name filesystem: $filesystem"
+
+    mountpoint="$MOUNT_DIR/$name"
+    destination="$MERGED_ROOT/$destination_relative"
+
+    mkdir -p "$mountpoint" "$destination"
+
+    case "$filesystem" in
+        erofs)
+            sudo mount -t erofs -o loop,ro "$raw_image" "$mountpoint"
+            ;;
+        ext4)
+            sudo mount -t ext4 -o loop,ro,noload "$raw_image" "$mountpoint"
+            ;;
+        f2fs)
+            sudo mount -t f2fs -o loop,ro "$raw_image" "$mountpoint"
+            ;;
+    esac
+
+    neptune_log "Checking merge conflicts for $name"
+    check_conflicts "$mountpoint" "$destination"
+
+    neptune_log "Copying $name -> /$destination_relative"
+
+    sudo rsync \
+        -aHAX \
+        --numeric-ids \
+        --delete-excluded \
+        "$mountpoint/" \
+        "$destination/"
+
+    sudo umount "$mountpoint"
+
+    neptune_log "Finished $name"
+}
+
+write_manifest() {
+    {
+        echo "NeptuneOS Partition Merge Manifest"
+        echo "Device: $DEVICE_CODENAME"
+        echo "Generated: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+        echo
+        echo "Partition mappings:"
+
+        for name in "${PARTITION_ORDER[@]}"; do
+            printf '%-20s -> /%s\n' "$name" "${PARTITION_MAP[$name]}"
+        done
+
+        echo
+        echo "Extracted files:"
+        find "$MERGED_ROOT" -mindepth 1 -printf '%y %p\n' | sort
+    } > "$MANIFEST"
+}
+
+main() {
+    require_tools
+
+    [[ -d "$PARTITION_DIR" ]] ||
+        die "Partition directory does not exist: $PARTITION_DIR"
+
+    neptune_log "Starting partition merge"
+    neptune_log "Source: $PARTITION_DIR"
+    neptune_log "Destination: $MERGED_ROOT"
+
+    # Start with a clean output tree. Never delete source partition images.
+    if [[ -d "$MERGED_ROOT" ]]; then
+        rm -rf "$MERGED_ROOT"
+    fi
+
+    mkdir -p "$MERGED_ROOT"
+
+    for name in "${PARTITION_ORDER[@]}"; do
+        destination="${PARTITION_MAP[$name]:-}"
+        [[ -n "$destination" ]] ||
+            die "No destination configured for $name"
+
+        extract_partition "$name" "$destination"
+    done
+
+    write_manifest
+
+    neptune_log "Partition merge completed successfully"
+    neptune_log "Final filesystem root: $MERGED_ROOT"
+    neptune_log "Manifest: $MANIFEST"
+}
+
+main "$@"
