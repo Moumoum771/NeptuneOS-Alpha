@@ -2,6 +2,12 @@ name: NeptuneOS Builder
 
 on:
   workflow_dispatch:
+    inputs:
+      continue_on_error:
+        description: 'Continue workflow on build error'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -100,6 +106,7 @@ jobs:
 
       # Build
       - name: Run NeptuneOS Builder
+        continue-on-error: ${{ inputs.continue_on_error }}
         env:
           GOFILE_TOKEN: ${{ secrets.GOFILE_TOKEN }}
           GOFILE_FOLDER_ID: ${{ secrets.GOFILE_FOLDER_ID }}
