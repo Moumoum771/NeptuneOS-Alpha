@@ -118,41 +118,53 @@ check_filesystem() {
 check_conflicts() {
     local source="$1"
     local destination="$2"
-    local relative
-    local source_file
-    local destination_file
-    local conflicts=0
 
-    while IFS= read -r -d '' source_file; do
-        relative="${source_file#"$source"/}"
-        destination_file="$destination/$relative"
+    if ! sudo bash -s -- "$source" "$destination" <<'ROOT'
+set -Eeuo pipefail
 
-        if [[ -e "$destination_file" || -L "$destination_file" ]]; then
-            if [[ -L "$source_file" || -L "$destination_file" ]]; then
-                if [[ ! -L "$source_file" || ! -L "$destination_file" ]] ||
-                   [[ "$(readlink "$source_file")" != "$(readlink "$destination_file")" ]]; then
-                    neptune_log "CONFLICT: $relative"
-                    conflicts=$((conflicts + 1))
-                fi
-            elif [[ -f "$source_file" && -f "$destination_file" ]]; then
-                if ! cmp -s "$source_file" "$destination_file"; then
-                    neptune_log "CONFLICT: $relative"
-                    conflicts=$((conflicts + 1))
-                fi
-            elif [[ -d "$source_file" && -d "$destination_file" ]]; then
-                :
-            else
-                neptune_log "CONFLICT: incompatible file types at $relative"
+source_dir="$1"
+destination_dir="$2"
+conflicts=0
+
+while IFS= read -r -d '' source_file; do
+    relative="${source_file#"$source_dir"/}"
+    destination_file="$destination_dir/$relative"
+
+    if [[ -e "$destination_file" || -L "$destination_file" ]]; then
+        if [[ -L "$source_file" || -L "$destination_file" ]]; then
+            if [[ ! -L "$source_file" || ! -L "$destination_file" ]] ||
+               [[ "$(readlink "$source_file")" != "$(readlink "$destination_file")" ]]; then
+                echo "[PARTITIONS] CONFLICT: $relative"
                 conflicts=$((conflicts + 1))
             fi
-        fi
-    done < <(find "$source" -mindepth 1 -print0)
 
-    if (( conflicts > 0 )); then
-        die "$conflicts conflicting paths found while merging into $destination"
+        elif [[ -f "$source_file" && -f "$destination_file" ]]; then
+            if ! cmp -s "$source_file" "$destination_file"; then
+                echo "[PARTITIONS] CONFLICT: $relative"
+                conflicts=$((conflicts + 1))
+            fi
+
+        elif [[ -d "$source_file" && -d "$destination_file" ]]; then
+            :
+
+        else
+            echo "[PARTITIONS] CONFLICT: incompatible types at $relative"
+            conflicts=$((conflicts + 1))
+        fi
+    fi
+done < <(find "$source_dir" -mindepth 1 -print0)
+
+if (( conflicts > 0 )); then
+    echo "[PARTITIONS] Found $conflicts conflicts."
+    exit 1
+fi
+
+echo "[PARTITIONS] No conflicts found."
+ROOT
+    then
+        die "Partition merge conflict check failed: $source"
     fi
 }
-
 extract_partition() {
     local name="$1"
     local destination_relative="$2"
@@ -212,8 +224,7 @@ extract_partition() {
 
     neptune_log "Finished $name"
 }
-
-write_manifest() {
+    write_manifest() {
     {
         echo "NeptuneOS Partition Merge Manifest"
         echo "Device: $DEVICE_CODENAME"
@@ -222,15 +233,20 @@ write_manifest() {
         echo "Partition mappings:"
 
         for name in "${PARTITION_ORDER[@]}"; do
-            printf '%-20s -> /%s\n' "$name" "${PARTITION_MAP[$name]}"
+            printf '%-20s -> /%s\n' \
+                "$name" "${PARTITION_MAP[$name]}"
         done
 
         echo
         echo "Extracted files:"
-        find "$MERGED_ROOT" -mindepth 1 -printf '%y %p\n' | sort
+
+        sudo find "$MERGED_ROOT" \
+            -mindepth 1 \
+            -printf '%y %p\n' |
+            sort
+
     } > "$MANIFEST"
 }
-
 main() {
     require_tools
 
