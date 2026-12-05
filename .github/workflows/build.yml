@@ -59,7 +59,7 @@ jobs:
          rsync jq \
          erofs-utils \
          android-sdk-libsparse-utils \
-         lz4 e2fsprogs f2fs-tools \
+         lz4 e2fsprogs f2fs-tools tree \
          xz-utils liblzma-dev
 
       - name: Make scripts executable
