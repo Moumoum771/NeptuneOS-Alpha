@@ -194,7 +194,11 @@ extract_partition() {
     neptune_log "$name filesystem: $filesystem"
 
     mountpoint="$MOUNT_DIR/$name"
-    destination="$MERGED_ROOT/$destination_relative"
+    destination="$MERGED_ROOT"
+    [[ "$destination_relative" == "." ]] || destination="$MERGED_ROOT/$destination_relative"
+
+    local display_dest="/$destination_relative"
+    [[ "$destination_relative" == "." ]] && display_dest="/"
 
     mkdir -p "$mountpoint" "$destination"
 
@@ -213,7 +217,7 @@ extract_partition() {
     neptune_log "Checking merge conflicts for $name"
     check_conflicts "$mountpoint" "$destination"
 
-    neptune_log "Copying $name -> /$destination_relative"
+    neptune_log "Copying $name -> $display_dest"
 
     sudo rsync \
         -aHAX \
@@ -223,7 +227,7 @@ extract_partition() {
         "$destination/"
 
     # Inspect the ACTUAL copied destination.
-    neptune_log "Inspecting extracted destination: /$destination_relative"
+    neptune_log "Inspecting extracted destination: $display_dest"
 
     local has_files
     has_files="$(sudo find "$destination" -mindepth 1 -print -quit)"

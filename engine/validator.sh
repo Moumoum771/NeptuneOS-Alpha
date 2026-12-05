@@ -68,7 +68,7 @@ validate_system_image() {
     mkdir -p "$VERIFY_MOUNT"
     sudo mount -t erofs -o loop,ro "$SYSTEM_IMG" "$VERIFY_MOUNT"
 
-    local name dest_rel has_files
+    local name dest_rel has_files nested_files
     for name in "${PARTITION_ORDER[@]}"; do
         dest_rel="${PARTITION_MAP[$name]:-}"
         [[ -n "$dest_rel" ]] || fail "Missing PARTITION_MAP entry for $name"
@@ -81,11 +81,28 @@ validate_system_image() {
             fail "Empty directory in system.img: /$dest_rel"
 
         if [[ "$name" == my_* && -d "$VERIFY_MOUNT/system/$name" && ! -L "$VERIFY_MOUNT/system/$name" ]]; then
-            local nested_files
             nested_files="$(sudo find "$VERIFY_MOUNT/system/$name" -mindepth 1 -print -quit)"
             if [[ -n "$nested_files" ]]; then
                 fail "Invalid layout in system.img: non-empty /$name found inside /system/"
             fi
+        fi
+    done
+
+    [[ -d "$VERIFY_MOUNT/system" && ! -L "$VERIFY_MOUNT/system" ]] ||
+        fail "Invalid layout in system.img: /system directory is missing"
+    has_files="$(sudo find "$VERIFY_MOUNT/system" -mindepth 1 -print -quit)"
+    [[ -n "$has_files" ]] ||
+        fail "Invalid layout in system.img: /system directory is empty"
+
+    local unexpected
+    for unexpected in system_ext product; do
+        if [[ -d "$VERIFY_MOUNT/$unexpected" && ! -L "$VERIFY_MOUNT/$unexpected" ]]; then
+            nested_files="$(sudo find "$VERIFY_MOUNT/$unexpected" -mindepth 1 -print -quit)"
+            if [[ -n "$nested_files" ]]; then
+                fail "Invalid layout in system.img: non-empty $unexpected found at / (must be under /system/)"
+            fi
+        elif [[ -f "$VERIFY_MOUNT/$unexpected" ]]; then
+            fail "Invalid layout in system.img: file $unexpected found at / (must be under /system/)"
         fi
     done
 

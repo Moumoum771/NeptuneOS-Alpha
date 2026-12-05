@@ -46,6 +46,13 @@ verify_merged_structure() {
             fail "Expected partition destination is empty: /$dest_rel"
     done
 
+    # Verify system/ directory exists inside ROOT/
+    [[ -d "$MERGED_ROOT/system" && ! -L "$MERGED_ROOT/system" ]] ||
+        fail "Invalid layout: system directory missing at ROOT/system"
+    has_files="$(sudo find "$MERGED_ROOT/system" -mindepth 1 -print -quit)"
+    [[ -n "$has_files" ]] ||
+        fail "Invalid layout: ROOT/system is empty"
+
     # Verify no my_* partition contents were accidentally merged inside ROOT/system/
     # (empty mountpoint directories or symlinks from the original system.img are allowed)
     local unexpected nested_files
@@ -58,10 +65,16 @@ verify_merged_structure() {
         fi
     done
 
-    # Verify system_ext and product are inside ROOT/system/ and not at ROOT/
+    # Verify system_ext and product contents are inside ROOT/system/, not directly at ROOT/
+    # (symlinks or empty mountpoint directories from the original system.img are allowed)
     for unexpected in system_ext product; do
-        if [[ -e "$MERGED_ROOT/$unexpected" ]]; then
-            fail "Invalid layout: $unexpected found at ROOT/ (must be under ROOT/system/)"
+        if [[ -d "$MERGED_ROOT/$unexpected" && ! -L "$MERGED_ROOT/$unexpected" ]]; then
+            nested_files="$(sudo find "$MERGED_ROOT/$unexpected" -mindepth 1 -print -quit)"
+            if [[ -n "$nested_files" ]]; then
+                fail "Invalid layout: non-empty $unexpected found at ROOT/ (must be under ROOT/system/)"
+            fi
+        elif [[ -f "$MERGED_ROOT/$unexpected" ]]; then
+            fail "Invalid layout: file $unexpected found at ROOT/ (must be a directory under ROOT/system/)"
         fi
     done
 }

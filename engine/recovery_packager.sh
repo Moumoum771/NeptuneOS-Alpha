@@ -210,11 +210,11 @@ main() {
     log "Creating Recovery ZIP (store mode for pre-compressed EROFS): $OUT_ZIP"
     (
         cd "$STAGE_DIR"
-        zip -0 -r "$STAGING_ZIP" META-INF images checksums.sha256 release-metadata.txt
+        zip -0 -q -r "$STAGING_ZIP" META-INF images checksums.sha256 release-metadata.txt
     )
 
     log "Testing Recovery ZIP integrity..."
-    unzip -t "$STAGING_ZIP" >/dev/null ||
+    unzip -q -t "$STAGING_ZIP" >/dev/null ||
         fail "Recovery ZIP integrity test failed: $STAGING_ZIP"
 
     mv -f -- "$STAGING_ZIP" "$OUT_ZIP"

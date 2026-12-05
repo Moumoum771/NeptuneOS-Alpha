@@ -22,7 +22,10 @@ patch_partition_root() {
 
     if declare -p PARTITION_MAP >/dev/null 2>&1 && [[ -n "${PARTITION_MAP[$partition]:-}" ]]; then
         mapped="${PARTITION_MAP[$partition]}"
-        if [[ -d "$base/$mapped" ]]; then
+        if [[ "$mapped" == "." && -d "$base" ]]; then
+            printf '%s\n' "$base"
+            return 0
+        elif [[ -d "$base/$mapped" ]]; then
             printf '%s\n' "$base/$mapped"
             return 0
         fi

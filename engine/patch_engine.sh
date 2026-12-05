@@ -114,11 +114,7 @@ resolve_overlay_target() {
         while [[ -L "$cur" ]] && (( hops < 8 )); do
             link_val="$(readlink "$cur")"
             if [[ "$link_val" == /* ]]; then
-                if [[ -e "$TREE_DIR/system$link_val" ]]; then
-                    cur="$TREE_DIR/system$link_val"
-                else
-                    cur="$TREE_DIR$link_val"
-                fi
+                cur="$TREE_DIR$link_val"
             else
                 resolved="$(dirname "$cur")/$link_val"
                 cur="$resolved"

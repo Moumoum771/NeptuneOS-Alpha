@@ -66,6 +66,12 @@ verify_erofs_image() {
             fail "Empty directory in built system.img: /$dest_rel"
     done
 
+    [[ -d "$VERIFY_MOUNT/system" && ! -L "$VERIFY_MOUNT/system" ]] ||
+        fail "Missing /system directory in built system.img"
+    has_files="$(sudo find "$VERIFY_MOUNT/system" -mindepth 1 -print -quit)"
+    [[ -n "$has_files" ]] ||
+        fail "Empty /system directory in built system.img"
+
     sudo umount "$VERIFY_MOUNT"
 }
 
@@ -99,11 +105,15 @@ main() {
     log "Source root: $MERGED_ROOT"
     log "Compression: $EROFS_COMPRESSION"
     log "Output: $SYSTEM_IMG"
+    log "mkfs.erofs output logged to: $WORKSPACE/metadata/mkfs-erofs.log"
 
-    sudo mkfs.erofs \
+    if ! sudo mkfs.erofs \
         "-z${EROFS_COMPRESSION}" \
         "$STAGING_IMG" \
-        "$MERGED_ROOT"
+        "$MERGED_ROOT" >"$WORKSPACE/metadata/mkfs-erofs.log" 2>&1; then
+        tail -n 50 "$WORKSPACE/metadata/mkfs-erofs.log" >&2 || true
+        fail "mkfs.erofs failed. See $WORKSPACE/metadata/mkfs-erofs.log"
+    fi
 
     sudo chown "$(id -u):$(id -g)" "$STAGING_IMG"
 
