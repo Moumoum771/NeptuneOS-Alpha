@@ -1,0 +1,1470 @@
+#line 50 "system/sepolicy/flagging/flagging_macros"
+
+#line 1 "out/soong/.intermediates/system/sepolicy/contexts/system_ext_property_contexts/android_common/qssi/newline"
+
+#line 1 "device/qcom/sepolicy/generic/private/property_contexts"
+# Copyright (c) 2017, 2019, 2021 The Linux Foundation. All rights reserved.
+#
+# Redistribution and use in source and binary forms, with or without
+# modification, are permitted provided that the following conditions are
+# met:
+#     * Redistributions of source code must retain the above copyright
+#       notice, this list of conditions and the following disclaimer.
+#     * Redistributions in binary form must reproduce the above
+#       copyright notice, this list of conditions and the following
+#       disclaimer in the documentation and/or other materials provided
+#       with the distribution.
+#     * Neither the name of The Linux Foundation nor the names of its
+#       contributors may be used to endorse or promote products derived
+#       from this software without specific prior written permission.
+#
+# THIS SOFTWARE IS PROVIDED "AS IS" AND ANY EXPRESS OR IMPLIED
+# WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF
+# MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NON-INFRINGEMENT
+# ARE DISCLAIMED.  IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS
+# BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
+# CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
+# SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR
+# BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY,
+# WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE
+# OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN
+# IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+#
+# Changes from Qualcomm Technologies, Inc. are provided under the following license:
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+
+ro.netflix.bsp_rev                         u:object_r:vendor_exported_system_prop:s0 exact string
+
+#BHS
+
+
+#mm-parser
+#mm-osal
+
+#perf
+
+#mm-video
+
+#Wifi Display
+
+#Game Post-Process
+
+# WIGIG
+persist.dpm.feature                        u:object_r:vendor_persist_dpm_prop:s0
+ctl.stop$dpmd                              u:object_r:ctl_dpmd_prop:s0
+ctl.stop$tcmd                              u:object_r:ctl_tcmd_prop:s0
+
+# Beluga
+
+#XRCB prop
+
+# bootreceiver config props
+
+#Power Module
+
+#location
+
+#bugreport disable critical cpu info property
+
+persist.nfc_vendor_extn.lib_file_name u:object_r:nfc_prop:s0
+#line 1 "out/soong/.intermediates/system/sepolicy/contexts/system_ext_property_contexts/android_common/qssi/newline"
+
+#line 1 "vendor/oplus/system/sepolicy/ossi_generic/private/property_contexts"
+
+# ==============================================
+# OPLUS Policy Rule
+# ==============================================
+
+#Jiemin.Zhu@Swdp.Android.SELinux, 2015/11/27, create this file for cherrying pick from external/sepolicy/property_contexts
+
+#ifdef OPLUS_EDIT
+#Yaohong.Guo@ANDROID.PMS, 2020-04-24, add for allow app set oplus property_service
+# OPLUS properties
+
+oplus.apps_monitor_enable    u:object_r:exported_system_prop:s0
+oplus.aps.algo.asd.enablehdr        u:object_r:exported_system_prop:s0
+oplus.aps.bokeh.nree.enable        u:object_r:exported_system_prop:s0
+oplus.aps.decision.algolist        u:object_r:exported_system_prop:s0
+oplus.aps.decision.evlist        u:object_r:exported_system_prop:s0
+oplus.aps.decision.others        u:object_r:exported_system_prop:s0
+oplus.aps.forcealgo        u:object_r:exported_system_prop:s0
+oplus.aps.forcelight        u:object_r:exported_system_prop:s0
+oplus.aps.forcemode        u:object_r:exported_system_prop:s0
+oplus.aps.hdrev0        u:object_r:exported_system_prop:s0
+oplus.aps.hdrev1        u:object_r:exported_system_prop:s0
+oplus.aps.hdrev2        u:object_r:exported_system_prop:s0
+oplus.aps.hdrev3        u:object_r:exported_system_prop:s0
+oplus.aps.hdrev4        u:object_r:exported_system_prop:s0
+oplus.aps.logic.bokeh.mode        u:object_r:exported_system_prop:s0
+oplus.camera.adjexptime.ev        u:object_r:exported_system_prop:s0
+oplus.camera.adjexptime.ev1        u:object_r:exported_system_prop:s0
+oplus.camera.adjexptime.flag        u:object_r:exported_system_prop:s0
+oplus.camera.adjMemValue.value        u:object_r:exported_system_prop:s0
+oplus.camera.ainrToMfllIndexLimit.value        u:object_r:exported_system_prop:s0
+oplus.camera.aps3.pfbdump        u:object_r:exported_system_prop:s0
+oplus.camera.cali.dump_img        u:object_r:exported_system_prop:s0
+oplus.camera.pfb.platform        u:object_r:exported_system_prop:s0
+oplus.camera.pfdLog.enable        u:object_r:exported_system_prop:s0
+ro.oplus.os_type                 u:object_r:exported_system_prop:s0
+oplus.camera.sattele.enablegyrodata        u:object_r:exported_system_prop:s0
+oplus.camera.softentype        u:object_r:exported_system_prop:s0
+oplus.camera.thermalThrottle    u:object_r:exported_system_prop:s0
+oplus.camera.orms              u:object_r:exported_system_prop:s0
+oppo.camera.thermalThrottle    u:object_r:exported_system_prop:s0
+oplus.switch.video.beauty   u:object_r:exported_system_prop:s0
+oppo.switch.video.beauty   u:object_r:exported_system_prop:s0
+com.oplus.motor.flashlight   u:object_r:exported_system_prop:s0
+com.oppo.motor.flashlight   u:object_r:exported_system_prop:s0
+
+#jeff.chenhy@SYSTEMUI, 2021/09/04, add for system ui
+oplus.keyguard.restart.mode    u:object_r:exported_system_prop:s0
+#endif
+
+oplus.camera.vd.fbenable        u:object_r:exported_system_prop:s0
+oplus.debug.night.ev.offset        u:object_r:exported_system_prop:s0
+oplus.debug.night.state        u:object_r:exported_system_prop:s0
+oplus.device.firstboot        u:object_r:exported_system_prop:s0
+oplus.dex.tempcontrol    u:object_r:exported_system_prop:s0
+oplus.dex.thread.number    u:object_r:exported_system_prop:s0
+oplus.dex.dex2oat-cpu-set   u:object_r:exported_system_prop:s0
+oplus.service.datafree.enable    u:object_r:exported_system_prop:s0
+oplus.softap.band                u:object_r:exported_system_prop:s0
+oplus.softap6g.band                u:object_r:exported_system_prop:s0
+oplus.softap.cellband               u:object_r:exported_system_prop:s0
+oplus.softap5g.channel.bandwidth         u:object_r:exported_system_prop:s0
+oplus.p2p.dfs.enable             u:object_r:exported_system_prop:s0
+oplus.p2p.dbs.support            u:object_r:exported_system_prop:s0
+oplus.p2p.d2d                u:object_r:exported_system_prop:s0
+oplus.softap.sta.freq                u:object_r:exported_system_prop:s0
+oplus.thirdparty.cmpt.logs.appender        u:object_r:exported_system_prop:s0
+oplus.thirdparty.cmpt.logs.formatter        u:object_r:exported_system_prop:s0
+oplus.thirdparty.cmpt.logs.switcher        u:object_r:exported_system_prop:s0
+oplus.vendor.camera.sethdrDebugMode        u:object_r:exported_system_prop:s0
+oplus.vendor.camera.setremosaicDebugMode        u:object_r:exported_system_prop:s0
+oppo.autotest.    u:object_r:exported_system_prop:s0
+oplus.autotest.   u:object_r:exported_system_prop:s0
+oppo.factory.     u:object_r:exported_system_prop:s0
+oplus.factory.    u:object_r:exported_system_prop:s0
+
+ro.oplus.passpoint.mx.att    u:object_r:exported_system_prop:s0
+#endif OPLUS_EDIT
+
+#ifdef VENDOR_EDIT
+#Jiemin.Zhu@PSW.AD.SELinux, 2017/10/22, Add for oplus property
+#rom property
+
+#ifdef OPLUS_FEATURE_SATELLITE_COMM
+#Wuxiaoyu@NETWORK.BSP, 2023/11/23, Add for satellite communication
+persist.oplus.radio.satellite_smoothsignal u:object_r:oplus_nw_exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_SUBSYS_DAEMON_RESTART
+#Wanghui@NETWORK.REG, 2025/04/24, 9047780, Add for subsys daemon restart
+#endif /* OPLUS_FEATURE_SUBSYS_DAEMON_RESTART */
+
+#Baozhu.Yu@NETWORK.REG, 2026/07/08, 11649947, Add for subsys and daemon sync msim_sub_dsda state
+
+#android property
+ro.oppo.build.exp        u:object_r:exported_system_prop:s0
+ro.oppo.engineering.beta.buildinfo_test        u:object_r:exported_system_prop:s0
+ro.oppo.engineering.factory.buildinfo_test        u:object_r:exported_system_prop:s0
+ro.oppo.market.enname        u:object_r:exported_system_prop:s0
+ro.oppo.market.name        u:object_r:exported_system_prop:s0
+ro.oppo.screen.heteromorphism        u:object_r:exported_system_prop:s0
+ro.oppo.screenhole.positon        u:object_r:exported_system_prop:s0
+ro.oppo.theme.version        u:object_r:exported_system_prop:s0
+
+ro.oplus.adb.secure        u:object_r:exported_system_prop:s0
+ro.oplus.apollo.platform_8250        u:object_r:exported_system_prop:s0
+ro.oplus.audio.camerasound.forced        u:object_r:exported_system_prop:s0
+ro.oplus.audio.custom.media_vol_default        u:object_r:exported_system_prop:s0
+ro.oplus.audio.dolby.offload        u:object_r:exported_system_prop:s0
+ro.oplus.audio.dolby.type        u:object_r:exported_system_prop:s0
+ro.oplus.audio.effect.type        u:object_r:exported_system_prop:s0
+ro.oplus.audio.effects.offload        u:object_r:exported_system_prop:s0
+ro.oplus.audio.low_volume_for_engineering        u:object_r:exported_system_prop:s0
+ro.oplus.audio.notsupport.audioscence        u:object_r:exported_system_prop:s0
+ro.oplus.audio.voip.enhancement        u:object_r:exported_system_prop:s0
+ro.oplus.camera.video.beauty.switch        u:object_r:exported_system_prop:s0
+ro.oplus.camera.video_beauty.prefix        u:object_r:exported_system_prop:s0
+ro.oplus.camera.thirdcap.refactor        u:object_r:exported_system_prop:s0
+ro.oplus.connectivity.oversea        u:object_r:exported_system_prop:s0
+ro.oplus.connectivity.prevision_build        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.default_brightness        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.hbm_ys        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.max_brightness        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.min_light_in_dnm        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.normal_max_brightness        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.normal_min_brightness        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.panel_num        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.smooth        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.xs        u:object_r:exported_system_prop:s0
+ro.oplus.display.brightness.ys        u:object_r:exported_system_prop:s0
+ro.oplus.display.colormode.cinema        u:object_r:exported_system_prop:s0
+ro.oplus.display.colormode.colorful        u:object_r:exported_system_prop:s0
+ro.oplus.display.colormode.soft        u:object_r:exported_system_prop:s0
+ro.oplus.display.colormode.soft.renderintent        u:object_r:exported_system_prop:s0
+ro.oplus.display.colormode.vivid        u:object_r:exported_system_prop:s0
+ro.oplus.display.colormode.vivid.renderintent        u:object_r:exported_system_prop:s0
+ro.oplus.display.density.screenzoom.fdh        u:object_r:exported_system_prop:s0
+ro.oplus.display.density.screenzoom.qdh        u:object_r:exported_system_prop:s0
+ro.oplus.display.OSIE.special        u:object_r:exported_system_prop:s0
+ro.oplus.display.rc.size        u:object_r:exported_system_prop:s0
+ro.oplus.display.screen.heteromorphism        u:object_r:exported_system_prop:s0
+ro.oplus.display.screenhole.positon        u:object_r:exported_system_prop:s0
+ro.oplus.display.sensortype        u:object_r:exported_system_prop:s0
+ro.oplus.display.support.renderIntent        u:object_r:exported_system_prop:s0
+ro.oplus.flashlight.rio.switch        u:object_r:exported_system_prop:s0
+ro.oplus.fusionlight        u:object_r:exported_system_prop:s0
+ro.oplus.gnss.del_aiding_data.switch        u:object_r:exported_system_prop:s0
+ro.oplus.gnss.nmea_filter.switch        u:object_r:exported_system_prop:s0
+ro.oplus.gnss.nmea_thread.switch        u:object_r:exported_system_prop:s0
+ro.oplus.gnss.power_save.switch        u:object_r:exported_system_prop:s0
+ro.oplus.image.my_carrier.date        u:object_r:exported_system_prop:s0
+ro.oplus.image.my_carrier.date.utc        u:object_r:exported_system_prop:s0
+ro.oplus.image.my_company.date        u:object_r:exported_system_prop:s0
+ro.oplus.image.my_country.date        u:object_r:exported_system_prop:s0
+ro.oplus.image.my_engineering.type        u:object_r:exported_system_prop:s0
+ro.oplus.image.my_product.date        u:object_r:exported_system_prop:s0
+ro.oplus.image.my_region.type        u:object_r:exported_system_prop:s0
+ro.oplus.image.system_ext.area        u:object_r:exported_system_prop:s0
+ro.oplus.lcd.display.screen.underlightsensor.region        u:object_r:exported_system_prop:s0
+ro.oplus.nfc.gpfelica.support        u:object_r:exported_system_prop:s0
+ro.oplus.nfc.support_japan_felica        u:object_r:exported_system_prop:s0
+ro.oplus.oiface.gcp.extmode        u:object_r:exported_system_prop:s0
+ro.oplus.rsa3.support        u:object_r:exported_system_prop:s0
+ro.oplus.sf.primary.display.orientation        u:object_r:exported_system_prop:s0
+ro.oplus.support_gota        u:object_r:exported_system_prop:s0
+ro.oplus.system.camera.flashlight        u:object_r:exported_system_prop:s0
+ro.oplus.system.camera.name        u:object_r:exported_system_prop:s0
+ro.oplus.system.gallery.name        u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_STORAGE_SUPERSIZE
+#qucheng@BSP.Kernel.FS,2024/05/13 add for calculate super partition image size
+ro.oplus.storage.        u:object_r:system_oplus_storage_prop:s0
+#endif /* OPLUS_FEATURE_STORAGE_SUPERSIZE */
+
+#network property
+#HeZhihui@NETWORK.ARCH.8515, 2020/06/12, add network property
+persist.sys.oplus.radio. u:object_r:system_oplus_radio_prop:s0
+ro.oplus.radio.          u:object_r:system_oplus_radio_prop:s0
+sys.oplus.radio.         u:object_r:system_oplus_radio_prop:s0
+
+persist.sys.oem_smooth u:object_r:exported_system_prop:s0
+persist.sys.nw_lab_test u:object_r:exported_system_prop:s0
+persist.sys.cfu_auto u:object_r:exported_system_prop:s0
+persist.sys.nw_mbn_icon u:object_r:exported_system_prop:s0
+
+#Xueqian.Zheng@PSW.NW.SIM.1602119,2019/05/08,add for simlock
+persist.oplus.network.   u:object_r:system_oplus_radio_prop:s0
+#Xiang.Gui@PSW.NW.REG.1143614,2017/11/06, Add for mcc
+#android.telephony.      u:object_r:system_oplus_radio_prop:s0
+#Dingshan.Yang@PSW.NW.REG.1580707,2018/10/11, change for android P policy
+#android.telephony.      u:object_r:exported_system_radio_prop:s0
+
+#Shangjin.Tang@NETWORK.REG, 2021/07/15, fix IMEISV not enough issue, [OCR.1984591.1.VDF.ALL.V0]
+ro.build.version.svn.c u:object_r:exported_default_prop:s0
+ro.build.version.svn u:object_r:exported_default_prop:s0
+
+#Laixin@CONNECTIVITY.BT, 2015/10/11, add for support fmp
+persist.sys.bluetooth.support_fmp_pair u:object_r:system_oplus_bluetooth_prop:s0
+
+#add by zhuangzebin@camera.driver 20201009,for camera slogan
+oplus.camera.packname                   u:object_r:exported_system_prop:s0
+oplus.camera.activityname               u:object_r:exported_system_prop:s0
+ro.camera.hfr.enable                   u:object_r:exported_default_prop:s0
+ro.camera.videoeis.enable              u:object_r:exported_default_prop:s0
+ro.camera.temperature.limit            u:object_r:exported_default_prop:s0
+
+#ifdef OPLUS_FEATURE_AISR
+#Jing.Deng@MULTIMEDIA.MEDIASERVER, 2021/03/17, Add AiSR feature for MTK.
+ro.oplus.vpp.wechatsr.enable           u:object_r:exported_system_prop:s0
+ro.oplus.vpp.viltesr.enable            u:object_r:exported_system_prop:s0
+#endif /*OPLUS_FEATURE_AISR*/
+
+#Zongjian.Wu@MULTIMEDIA.MMSERVER.PLAYER, 2024/07/22, add for limit hdr optimize brightness
+
+#YaJun.Li@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2021/07/27, add for record and playback audio scene
+sys.oplus.mm.voice.record  u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_SPL_LIMIT
+#Min.Liu@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2023/02/13, Add for SPL limit
+persist.oplus.audio.spllimit.support  u:object_r:exported_system_prop:s0
+persist.oplus.audio.spllimit.on       u:object_r:exported_system_prop:s0
+persist.oplus.audio.spllimit.level    u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_SPL_LIMIT */
+
+#ifdef OPLUS_FEATURE_WFD
+#ShenLunJian@MULTIMEDIA.DISPLAY.WFD, 2023/02/27, Add for: oplus WFD function
+persist.oplus.wfd.on       u:object_r:oplus_wfd_prop:s0
+#endif /* OPLUS_FEATURE_WFD */
+
+#ifdef OPLUS_FEATURE_DEXOPT_STRATEGY
+#Taolicheng@ANDROID.PMS, 2020/09/03, add for collect dex2oat info
+persist.sys.dex2oat     u:object_r:exported_system_prop:s0
+#endif /*OPLUS_FEATURE_DEXOPT_STRATEGY*/
+
+#Jianrong.Zheng@AD.SELinux, 2018/09/27, Add for set partion property type
+ro.sys.reserve.integrate          u:object_r:exported_system_prop:s0
+
+#ifdef VENDOR_EDIT
+#Qiao.Hu@BSP.CHG.basic, 2019/01/03, Add for charger cmcctest
+#endif /*VENDOR_EDIT*/
+
+#ifdef VENDOR_EDIT
+#zhouwei@Cam.Drv 2020/03/20 Add for omedia
+persist.sys.omedia.enable u:object_r:exported_system_prop:s0
+#endif /* VENDOR_EDIT */
+
+#ifdef OPLUS_FEATURE_POWER_THERMAL
+#mashuze@BSP.Power.Thermal, 2021/7/22. Add for horae
+persist.sys.horae.enable u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_POWER_THERMAL */
+
+#ifdef VENDOR_EDIT
+#Multi-Media property
+persist.oplus.mm.log.at        u:object_r:exported_system_prop:s0
+persist.oplus.mm.log.af        u:object_r:exported_system_prop:s0
+persist.oplus.mm.log.apm        u:object_r:exported_system_prop:s0
+persist.oplus.mm.log.hal        u:object_r:exported_system_prop:s0
+persist.oplus.mm.log.tag        u:object_r:exported_system_prop:s0
+persist.oplus.mm.pcmdump        u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_AUDIOSERVER_DEBUG
+#Ge.Ding@MULTIMEDIA.AUDIOSERVER.FRAMEWORK,2024/03/29, Add for audio anr debug
+oplus.audio.dumpinfo.type       u:object_r:system_oplus_audio_prop:s0
+
+#Ge.Ding@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2025/08/04, Add for enable audio log in preVersion wx voip call
+sys.oplus.af.mtk.atlas.pcmdump      u:object_r:system_oplus_audio_prop:s0
+sys.oplus.af.mtk.logkit.pcmdump     u:object_r:system_oplus_audio_prop:s0
+sys.oplus.af.qcom.atlas.pcmdump     u:object_r:system_oplus_audio_prop:s0
+#endif /*OPLUS_FEATURE_AUDIOSERVER_DEBUG */
+
+#ifdef OPLUS_ARCH_EXTENDS
+#FuXianfeng@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2024/07/23, Add for aidl volume
+ro.oplus.audio.aidl_volume       u:object_r:exported_system_prop:s0
+#endif /*OPLUS_ARCH_EXTENDS*/
+
+#Ming.Liu@PSW.MM.AudioDriver, 2017/10/26, Add for audio hal set property
+#Multi-Media property
+persist.sys.record.forbid     u:object_r:exported_system_prop:s0
+#endif /*VENDOR_EDIT*/
+
+#ifdef OPLUS_FEATURE_THEME_FR
+#HongWu.Yang@ANDROID.UIFramework,2019/08/07, add for themeflag selinux
+persist.sys.themeflag      u:object_r:exported_system_prop:s0
+#endif /*OPLUS_FEATURE_THEME_FR*/
+
+#ifdef VENDOR_EDIT
+#Qianyou.Chen@PSW.AD.Performance.1192470, 2018/01/09, Add for improve performance of Top app
+pm.dexopt.core-app u:object_r:exported_pm_prop:s0 exact string
+#endif
+
+persist.bluetooth.iot.on u:object_r:exported_bluetooth_prop:s0
+persist.sys.bluetooth.rssi_offset_of_ap_model u:object_r:system_oplus_bluetooth_prop:s0
+persist.sys.bluetooth.rssi_offset_of_phone u:object_r:system_oplus_bluetooth_prop:s0
+persist.bluetooth.airpods_support u:object_r:system_oplus_bluetooth_prop:s0
+
+persist.bluetooth.disableabsvol u:object_r:exported_bluetooth_prop:s0
+persist.bluetooth.avrcpversion u:object_r:exported_bluetooth_prop:s0
+persist.bluetooth.enableinbandringing u:object_r:exported_system_prop:s0
+#endif /* VENDOR_EDIT */
+#ifdef OPLUS_FEATURE_BT_AAC_ABR
+#WangDi@Connectivity.BT.A2dp.228133, 2021/09/01
+persist.bluetooth.a2dp_aac_abr.enable u:object_r:exported_bluetooth_prop:s0
+#endif /* OPLUS_FEATURE_BT_AAC_ABR */
+
+#ifdef OPLUS_FEATURE_RINGTONES
+#Xiaokang.Feng@ANDROID.UIFramework ,2018/12/6
+#Add for : ringone properties
+ro.config.notification_sms u:object_r:exported_default_prop:s0
+ro.config.ringtone_sim2 u:object_r:exported_default_prop:s0
+ro.config.notification_sim2 u:object_r:exported_default_prop:s0
+ro.config.calendar_sound u:object_r:exported_default_prop:s0
+#endif /* OPLUS_FEATURE_RINGTONES */
+persist.anr.dumpthr u:object_r:exported_system_prop:s0
+persist.sys.assert.enable u:object_r:exported_system_prop:s0
+persist.sys.assert.panic u:object_r:exported_system_prop:s0
+persist.sys.alwayson.enable u:object_r:exported_system_prop:s0
+persist.sys.assert.state u:object_r:exported_system_prop:s0
+persist.sys.assert.prio u:object_r:exported_system_prop:s0
+persist.sys.assert.enabletip u:object_r:exported_system_prop:s0
+persist.anr.enhancement u:object_r:exported_system_prop:s0
+persist.power.useautobrightadj u:object_r:exported_system_prop:s0
+persist.service.acm.enable u:object_r:exported_system_prop:s0
+persist.sys.disable_rescue u:object_r:exported_system_prop:s0
+persist.sys.mtk.pwkdump u:object_r:exported_system_prop:s0
+persist.sys.oplusdebug.tpcatcher  u:object_r:exported_system_prop:s0
+persist.version.confidential u:object_r:exported_system_prop:s0
+ro.oplusupgrade.alpha.version u:object_r:exported_system_prop:s0
+ro.aee.enforcing u:object_r:exported_default_prop:s0
+ro.bootimage.build.fingerprint u:object_r:exported_default_prop:s0
+ro.build.date u:object_r:exported_default_prop:s0
+ro.build.date.Ymd u:object_r:exported_default_prop:s0
+ro.build.date.ymd u:object_r:exported_default_prop:s0
+ro.build.date.YmdHM u:object_r:exported_default_prop:s0
+ro.build.date.utc u:object_r:exported_default_prop:s0
+ro.build.version.incremental u:object_r:exported_default_prop:s0
+ro.build.product u:object_r:exported_default_prop:s0
+ro.build.version.base_os u:object_r:exported_default_prop:s0
+ro.build.version.ota u:object_r:exported_default_prop:s0
+ro.build.version.oplusrom u:object_r:exported_default_prop:s0
+ro.build.display.id u:object_r:exported_default_prop:s0
+ro.build.kernel.id u:object_r:exported_default_prop:s0
+ro.build.master.date u:object_r:exported_default_prop:s0
+ro.build.release_type u:object_r:exported_default_prop:s0
+ro.version.confidential u:object_r:exported_default_prop:s0
+ro.oplus.dailyota u:object_r:exported_default_prop:s0
+#ro.mediatek.version.release u:object_r:exported_default_prop:s0
+ro.mount.fs u:object_r:exported_default_prop:s0
+ro.separate.soft u:object_r:exported_default_prop:s0
+ro.rom.featrue u:object_r:exported_default_prop:s0
+ro.product.authentication u:object_r:exported_default_prop:s0
+ro.product.hw u:object_r:exported_default_prop:s0
+ro.product.sar u:object_r:exported_default_prop:s0
+ro.xxversion u:object_r:exported_default_prop:s0
+ro.product.brand u:object_r:exported_default_prop:s0
+ro.product.model u:object_r:exported_default_prop:s0
+ro.product.device u:object_r:exported_default_prop:s0
+ro.product.name u:object_r:exported_default_prop:s0
+ro.reserve1.get u:object_r:exported_default_prop:s0
+ro.script.version u:object_r:exported_default_prop:s0
+persist.oplus.display.resolution u:object_r:debug_prop:s0
+#ifdef OPLUS_FEATURE_SCREENSHOT
+#YuFangzhou@MULTIMEDIA.DISPLAY.SERVICE, 2024/06/20, Add for update screenshot region
+persist.oplus.lcd.display.screen.underlightsensor.region u:object_r:oplus_display_prop:s0
+persist.oplus.lcd.display.fold_primary_screen.underlightsensor.region u:object_r:oplus_display_prop:s0
+persist.oplus.lcd.display.fold_secondary_screen.underlightsensor.region u:object_r:oplus_display_prop:s0
+#endif
+
+#ifdef VENDOR_EDIT
+ro.lcd.backlight.config_boe u:object_r:exported_default_prop:s0
+ro.lcd.backlight.config_truly u:object_r:exported_default_prop:s0
+ro.lcd.backlight.config_tianma u:object_r:exported_default_prop:s0
+ro.lcd.backlight.config_dsjm u:object_r:exported_default_prop:s0
+ro.lcd.backlight.config_jdi u:object_r:exported_default_prop:s0
+ro.lcd.backlight.samsung_tenbit u:object_r:exported_default_prop:s0
+
+ro.display.rc.size u:object_r:exported_default_prop:s0
+
+#ifdef OPLUS_FEATURE_WIFI_DUMP
+#JiaoBo@CONNECTIVITY.WIFI.BASIC.LOG.1162003, 2018/7/02
+#add for wifi dump related log collection and DCS handle, dynamic enable/disable wifi core dump, offer trigger wifi dump API.
+sys.oplus.wifi.dump.mode u:object_r:exported_system_prop:s0
+sys.oplus.wifi.dump.enable u:object_r:exported_system_prop:s0
+sys.oplus.wifi.dump.trigger u:object_r:exported_system_prop:s0
+sys.oplus.wifi.dump.logcollect u:object_r:exported_system_prop:s0
+sys.oplus.wifi.dump.nameheader u:object_r:exported_system_prop:s0
+sys.oplus.wifi.dump.needupload u:object_r:exported_system_prop:s0
+sys.oplus.wifi.dump.failureDesc u:object_r:exported_system_prop:s0
+sys.oplus.wlan.sar_idx u:object_r:exported_system_prop:s0
+#endif  /* OPLUS_FEATURE_WIFI_DUMP */
+
+#ifdef OPLUS_FEATURE_WIFI_SAR
+#LiFenfen@CONNECTIVITY.WIFI.HARDWARE.SAR.5807929, 2023/7/18
+#add for wifi sar forcemode
+sys.oplus.wlan.sar.forcemode u:object_r:exported_system_prop:s0
+#endif  /* OPLUS_FEATURE_WIFI_SAR */
+
+#ifdef OPLUS_FEATURE_WIFI_RUSUPGRADE
+#JiaoBo@CONNECTIVITY.WIFI.BASIC.HARDWARE.2795386, 2020/02/20
+#add for: support auto update function, include mtk fw, mtk wifi.cfg, qcom fw, qcom bdf, qcom ini
+sys.oplus.wifi.rus.upgrade.ctl u:object_r:exported_system_prop:s0
+sys.oplus.wifi.rus.objs.type u:object_r:exported_system_prop:s0
+sys.oplus.wifi.rus.objs.upgrade.status u:object_r:exported_system_prop:s0
+#endif  /* OPLUS_FEATURE_WIFI_RUSUPGRADE */
+
+#ifdef
+#YangJunLian@MULTIMEDIA.AUDIOSERVER.FEATURE, 2021/09/26, add for Audio Ramp
+persist.oplus.audio.audioramp.support u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_WIFI_DCS_SWITCH
+#XiaSong@CONNECTIVITY.WIFI.HARDWARE.SWITCH.1069763, 2021/6/16,
+#Add for wifi switch monitor
+sys.oplus.wifi.switch.log.ctl u:object_r:exported_system_prop:s0
+sys.oplus.wifi.switch.log.fid u:object_r:exported_system_prop:s0
+sys.oplus.wifi.switch.log.reason u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_WIFI_DCS_SWITCH */
+
+#ifdef OPLUS_FEATURE_ENGINEERTOOLS
+persist.sys.oplus.usbactive       u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_SSR
+#Yongpei.Yao@MULTIMEDIA.AUDIODRIVER.SSR, 2020/04/01, Add for adsp/venus SSR dump
+persist.sys.enable_venus_dump  u:object_r:exported_system_prop:s0
+persist.sys.enable_adsp_dump  u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_SSR */
+
+
+#ifdef OPLUS_FEATURE_SYSTEM_CONFIG
+#LiLeYang@ANDROID.CUSTOMIZE,2020/05/27, Add for oplus feature cache
+cache_key.has_feature_memory              u:object_r:binder_cache_system_server_prop:s0
+cache_key.has_feature_persist             u:object_r:binder_cache_system_server_prop:s0
+cache_key.has_feature_readonly            u:object_r:binder_cache_system_server_prop:s0
+#endif OPLUS_FEATURE_SYSTEM_CONFIG
+
+#ifdef OPLUS_FEATURE_THEIA
+#linzhangru@PSW 20191113, add for Theia logdump
+dbg.tia.dumping    u:object_r:dumpstate_prop:s0
+#endif /*OPLUS_FEATURE_THEIA*/
+
+#ifdef OPLUS_FEATURE_WIFI_CONNECTFAILED
+sys.oplus.wifi.connect.     u:object_r:system_oplus_wifi_prop:s0
+#endif  /* OPLUS_FEATURE_WIFI_CONNECTFAILED */
+
+persist.sys.oplus.region u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_SYSTEM_CONFIG
+#LiLeYang@ANDROID.CUSTOMIZE,2020/08/21, Add for oplus native feature
+#endif OPLUS_FEATURE_SYSTEM_CONFIG
+
+#ifdef OPLUS_FEATURE_GAMEECO_COOLEFFECT
+#ZhangJunhui@GAMEECO.COOLEFFECT.COOLEX,2020/08/07, Add for CoolEx
+#endif /* OPLUS_FEATURE_GAMEECO_COOLEFFECT */
+
+
+#ifdef OPLUS_FEATURE_HANS_FREEZE
+#Mengya.Zhao@@ANDROID.RESCONTROL, 2019/11/11, add for hans freeze manager
+#endif /* OPLUS_FEATURE_HANS_FREEZE */
+
+#ifdef OPLUS_FEATURE_RES_PRELOAD
+#chao.zhu@ANDROID.RESCONTROL, 2019/04/13, add for Resource Preload Manager
+#endif /* OPLUS_FEATURE_RES_PRELOAD */
+
+#ifdef OPLUS_FEATURE_CPULIMIT
+#qingxin.guo@ANDROID.RESCONTROL, 2022/04/25, add for cpulimit
+#endif /* OPLUS_FEATURE_CPULIMIT */
+
+#ifdef OPLUS_FEATURE_VFX_SCREENEFFECT
+#WangKaiWen@MULTIMEDIA.Display.VFX, 2020/08/04, Add for vfx scrren effect
+debug.vfx.poweroff.effect.extra.time    u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_VFX_SCREENEFFECT */
+
+#ifdef OPLUS_FEATURE_VFXFILTER
+#WangKaiWen@MULTIMEDIA.Display.VFX, 2021/08/11, Add for vfx filter
+debug.vendor.vfx.curtaineffect.enable    u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_VFXFILTER */
+
+#ifdef OPLUS_FEATURE_EDR
+#LiuShang@MULTIMEDIA.DISPLAY.VFX, 2022/10/09, add for local hdr effect
+#endif /* OPLUS_FEATURE_EDR */
+
+#ifdef OPLUS_FEATURE_DEXOPT_STRATEGY
+#Taolicheng@ANDOIRD.PMS, 2020/09/03, add for collect dex2oat info
+pms.dex.duration u:object_r:exported_system_prop:s0
+pms.dex.recording u:object_r:exported_system_prop:s0
+#endif OPLUS_FEATURE_DEXOPT_STRATEGY
+
+#ifdef OPLUS_FEATURE_ZRAM_WRITEBACK
+#Huangwen.Chen@OPTIMIZATION, 2021/02/18, Add for zram writeback
+persist.sys.dump                u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_ZRAM_WRITEBACK */
+
+#ifdef OPLUS_FEATURE_VAB_VERIFY_PROGRESS
+#Shuangquan.Du@ANDROID.UPDATABILITY.0, 2020/12/02, add for update status
+#endif /* OPLUS_FEATURE_VAB_VERIFY_PROGRESS */
+
+#ifdef OPLUS_FEATURE_VAB_VERIFY_PARTITION
+#Shuangquan.Du@ANDROID.UPDATABILITY, 2025/03/04, Add skip update my_company for common version
+sys.oplus.update_engine.skip_partition   u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_VAB_VERIFY_PARTITION */
+
+#ifdef OPLUS_FEATURE_VAB_LOG
+#sam.li@ANDROID.UPDATABILITY,add for update_engine log
+sys.oplus.update_engine.log   u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_VAB_LOG */
+
+#ifdef OPLUS_FEATURE_CAMERA_COMMON
+#osamual@Camera, 2021/7/07, Add for new logkit tools set camera scene
+persist.sys.camera.log.scene              u:object_r:exported_system_prop:s0
+#endif /*OPLUS_FEATURE_CAMERA_COMMON*/
+
+#ifdef OPLUS_FEATURE_OTASAU_UPDATE
+#Changchang.Liu@ANDROID.UPDATABILITY, 2021/07/05, Add for ota/sau update
+oplus.sau.setup.time                    u:object_r:exported_system_prop:s0
+oplus.sau.install.zip                   u:object_r:exported_system_prop:s0
+oplus.vab.update.type                   u:object_r:exported_system_prop:s0
+oplus.vab.update.dialog                 u:object_r:exported_system_prop:s0
+oplus.vab.update.dialog.reboot          u:object_r:exported_system_prop:s0
+oplus.ota.autoinstall.time              u:object_r:exported_system_prop:s0
+oplus.sau.hephaestus                    u:object_r:exported_system_prop:s0
+oplus.sau.hephaestus_install            u:object_r:exported_system_prop:s0
+oplus.sau.vndhephaestus                 u:object_r:exported_system_prop:s0
+oplus.sau.install.reboot                u:object_r:exported_system_prop:s0
+#Xinqi.Liu@ANDROID.UPDATABILITY, 2021/08/10, Add for sau-opex update
+oplus.opex.hotupdate                    u:object_r:exported_system_prop:s0
+oplus.opex.hotres                       u:object_r:exported_system_prop:s0
+oplus.opex.done                         u:object_r:exported_system_prop:s0
+oplus.ota_opex.done                     u:object_r:exported_system_prop:s0
+oplus.opex.finish                       u:object_r:exported_system_prop:s0
+oplus.opex.merge                        u:object_r:exported_system_prop:s0
+oplus.opex.updatedone                   u:object_r:exported_system_prop:s0
+oplus.opex.modulemerge                  u:object_r:ota_prop:s0
+
+oplus.sau.debug                         u:object_r:exported_system_prop:s0
+oplus.sau.debug.zip                     u:object_r:exported_system_prop:s0
+oplus.sau.skip.wait                     u:object_r:exported_system_prop:s0
+oplus.sau.debug.boot                    u:object_r:exported_system_prop:s0
+oplus.sau.quick.check                   u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_OTASAU_UPDATE */
+
+#ifdef OPLUS_FEATURE_VAB_DOWNGRADE
+#//Yang.Li@AD.UPDATABILITY, 2022/05/05, Add for update_engine downgrade ota
+sys.oplus.update_engine.dg_check   u:object_r:exported_system_prop:s0
+sys.oplus.update_engine.dg_serial  u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_VAB_DOWNGRADE */
+
+#ifdef OPLUS_FEATURE_APPDATA_SERVICE
+#Lisongting@APP, 2021/8/23, Add for BackupRestore appdata service
+oplus.appdataservice.status    u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_APPDATA_SERVICE */
+
+#ifdef OPLUS_FEATURE_SYSTEM_CLEAR_SERVICE
+#DongPing.Gong@ANDROID.FRAMEWORK 2024/11/13 Add for PhoneManager System Clear
+oplus.systemclearservice.status    u:object_r:oplus_systemclearservice_prop:s0
+#endif /* OPLUS_FEATURE_SYSTEM_CLEAR_SERVICE */
+
+#ifdef OPLUS_FEATURE_STORAGE_DEFRAG
+#HeYunLei@BSP.Kernel.FS, 2022/9/21 add file defrag during system idle
+oplus.defragservice.status    u:object_r:exported_system_prop:s0
+#endif /*OPLUS_FEATURE_STORAGE_DEFRAG*/
+
+#ifdef OPLUS_BUG_STABILITY
+#fangweisen@CONNECTIVITY.BT.Basic.1078242 2021/08/06, Add for selinux permission
+oplus.bt.conn.count u:object_r:exported_system_prop:s0
+#endif /* OPLUS_BUG_STABILITY */
+
+#ifdef
+#bingham.fang@CONNECTIVITY, 2021/07/24, add for nfc test
+oplus.nfc.test                u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_MIDAS
+#WangMengmeng@BSP. 2022/09/02 Add for midas/onetrace capture perfetto trace
+security.oplus.lower_kptr_restrict        u:object_r:oplus_ood_prop:s0
+sys.oplus.ood.onetrace.diag               u:object_r:oplus_ood_prop:s0
+sys.oplus.ood.midasd.diag                 u:object_r:oplus_ood_prop:s0
+sys.oplus.ood.perfetto.diag               u:object_r:oplus_ood_prop:s0
+#endif
+
+#ifdef OPLUS_BUG_STABILITY
+#Tian.Pan@ANDROID.STABILITY, 2021/08/04,1826735, add for add selinux to disallow app get system_server pid
+persist.sys.systemserver.pid u:object_r:oplus_sspid_prop:s0
+#endif /*OPLUS_BUG_STABILITY*/
+
+#ifdef OPLUS_FEATURE_OTAPACKAGE_UPDATER
+#Changchang.Liu@ANDROID.UPDATABLITIY, add space property for update when not enough space.
+#endif /* OPLUS_FEATURE_OTAPACKAGE_UPDATER */
+
+#ifdef OPLUS_FEATURE_MIDAS
+# WangMengmeng@BSP.Framework, 2022/05/01, stop midasd if override by project
+ctl.midasd               u:object_r:ctl_midasd_prop:s0
+#endif /* OPLUS_FEATURE_MIDAS */
+
+#hongchengwen@BSP.power, 2023/06/06, add for ostatsd
+ctl.ostatsd               u:object_r:ctl_ostatsd_prop:s0
+
+#hongchengwen@BSP.power, 2023/06/09, allow ood to stop itself
+ctl.ood               u:object_r:ctl_ood_prop:s0
+
+#Douglas.Li@BSP.Power, 20234/01/24, allow ostatsd ThermalParser to calculate upload ratio
+persist.sys.ostatsd.thermal_account_du          u:object_r:oplus_ostatsd_prop:s0
+
+#xiaxiaowei@BSP.Power, 2024/10/28, allow ostatsd to record settlement time
+persist.sys.ostatsd.cpu_analysis_time          u:object_r:oplus_ostatsd_cpu_analysis_prop:s0
+
+#chenminghai@Media, 2022/09/06, add for omoji app voip prop
+persist.sys.oplus.omoji.voip.switch        u:object_r:exported_system_prop:s0
+persist.sys.oplus.omoji.voip.version        u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_CAMERA_COMMON
+#Wuyuanheng@CAMERA.APP, 2022/10/28, Add for DFX camera capture trace.
+persist.oplus.aps.trace u:object_r:exported_system_prop:s0
+#Tanwanchun@CAMERA.APP, 2022/10/28, Add for DFX Camera dump.
+persist.camera.aps.previewalgo.dumpenable               u:object_r:exported_system_prop:s0
+persist.camera.aps.previewalgo.dumpmask                 u:object_r:exported_system_prop:s0
+persist.camera.aps.snapshotalgo.dumpmask                u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_CAMERA_COMMON */
+
+#ifdef OPLUS_FEATURE_STORAGE_F2FS_FSCK_MULTITHREAD
+#Added by shengyong@RUS for multithread fsck.f2fs 2022/09/29
+oplus.f2fs.fsckconf u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_STORAGE_COMPRESSDEDUP
+#harris@STORAGE, 2023/08/02, update f2fs compress_extension when RUS triggers
+persist.oplus.compr.ext u:object_r:exported_system_prop:s0
+#endif
+
+
+#ifdef OPLUS_FEATURE_OCOMPILER_TARGET
+#Shilei.Cao@ANDROID.DEXOPT, 2024/1/25 add for ocompiler
+persist.oplus.ocompiler         u:object_r:system_prop:s0
+persist.oplus.zygote_ocomp      u:object_r:system_prop:s0
+persist.oplus.ocompiler.debug   u:object_r:system_prop:s0
+#Futeng.Yang@ANDROID.DEXOPT, 2026/6/4 add for odrefresh fallback one-shot switches
+persist.oplus.odrefresh.part_fallback  u:object_r:system_oplus_odrefresh_prop:s0 exact bool
+persist.oplus.odrefresh.full_fallback  u:object_r:system_oplus_odrefresh_prop:s0 exact bool
+#endif
+
+#ifdef OPLUS_FEATURE_REUSE_COMPILER
+# Shilei.Cao@ANDROID.DEXOPT, 2025/10/17 add for reuse compiler
+persist.oplus.oreuse            u:object_r:system_prop:s0
+sys.oplus.dexopt.bcppatch       u:object_r:system_prop:s0
+#endif /* OPLUS_FEATURE_REUSE_COMPILER */
+
+#ifdef OPLUS_FEATURE_REUSE_COMPILER
+# tangjian@ANDROID.DEXOPT, 2025/11/26 Add for Deep Sleep dexopt
+persist.sys.oplus.use_default_temperature_threshold  u:object_r:system_prop:s0
+persist.sys.oplus.deep_sleep_temperature_threshold   u:object_r:system_prop:s0
+#endif /* OPLUS_FEATURE_REUSE_COMPILER */
+
+#ifdef OPLUS_FEATURE_DEXOPT
+#LiHang@ANDROID.DEXOPT, 2026/05/27, Add for dex2oat opt count sysprop
+sys.oplus.dexopt.opt_count   u:object_r:system_prop:s0
+#endif /* OPLUS_FEATURE_DEXOPT */
+
+#ifdef OPLUS_FEATURE_DEXOPT
+#LiHang@ANDROID.DEXOPT, 2026/06/09, Add for dex2oat statistics sysprop
+persist.sys.oplus.vdex_rss_sample_enabled   u:object_r:system_prop:s0
+#endif /* OPLUS_FEATURE_DEXOPT */
+
+#ifdef OPLUS_FEATURE_GC_POLICY_SET
+#Shilei.Cao@ANDROID.DEXOPT, 2026/4/9 add for gc policy set
+persist.sys.oplus.gc_policy_set         u:object_r:system_prop:s0
+#Shilei.Cao@ANDROID.DEXOPT, 2026/4/20 add for jit delay
+persist.sys.oplus.jit_delay             u:object_r:system_prop:s0
+#Shilei.Cao@ANDROID.DEXOPT, 2026/4/20 add for profile save delay
+persist.sys.oplus.profilesave_delay      u:object_r:system_prop:s0
+#endif /* OPLUS_FEATURE_GC_POLICY_SET */
+
+#ifdef OPLUS_FEATURE_DISABLE_PLUGIN_VERIFY
+#Shilei.Cao@ANDROID.DEXOPT, 2026/5/13 add for disable plugin verify
+persist.sys.oplus.disable_plugin_verify u:object_r:system_prop:s0
+#endif /* OPLUS_FEATURE_DISABLE_PLUGIN_VERIFY */
+
+#ifdef OPLUS_EXTENSION_HOOK
+#Zhengkang.Ji@ANDROID.DEXOPT, 2025/05/11 add for dynamic stop zygote_c
+persist.oplus.zygote_c                  u:object_r:system_prop:s0
+persist.oplus.zygote_c.enable           u:object_r:system_prop:s0
+persist.oplus.zygote_c.debug            u:object_r:system_prop:s0
+persist.oplus.zygote_c.installed        u:object_r:system_prop:s0
+persist.oplus.zygote_c.updated          u:object_r:system_prop:s0
+#endif /* OPLUS_EXTENSION_HOOK */
+
+#ifdef OPLUS_FEATURE_OCOMPILER
+#Jun.Yan@ANDROID.DEXOPT, 2024/6/17 add for ocompiler
+ro.oplus.ocompiler.version    u:object_r:system_oplus_ocompiler_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_REGION_LOCK
+#WeiDedong@NETWORK.SIM.4788716, 2022/11/15, Add for global regionlock feature.
+persist.sys.oplus.radio.globalregionlock u:object_r:oplus_radiolock_prop:s0
+#endif
+
+#ifdef OPLUS_BUG_STABILITY
+#Liyouqiang@MULIMEDIA.AUDIOSERVER.FRAMEWORK, 2023/02/07
+#add for update mSystemReady to acquireWakeLock, ALM 5108873.
+sys.oplus.audio.systemready    u:object_r:exported_system_prop:s0
+#endif /* OPLUS_BUG_STABILITY */
+
+#ifdef OPLUS_FEATURE_NFC_DCK
+# dck properties
+#ro.gms.dck.eligible_wcc u:object_r:dck_prop:s0 exact int
+#ro.gms.dck.se_capability u:object_r:dck_prop:s0 exact int
+#endif
+
+#ifdef OPLUS_FEATURE_NFC_PROP
+#Qiwu.Li@CONNECTIVITY.NFC 2023/09/25 Add for union pay prop compatibility
+ro.product.cuptsm  u:object_r:nfc_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_LIBBPF
+#fengke@ANDROID.BPF, 2023/07/19, add oplus bpf
+persist.sys.oplus.cvt.manager               u:object_r:opluscvt_prop:s0
+persist.sys.oplus.cvt.unwind                u:object_r:opluscvt_prop:s0
+persist.sys.oplus.cvt.traced                u:object_r:opluscvt_prop:s0
+persist.sys.oplus.cvt.manager.max.start     u:object_r:opluscvt_prop:s0
+persist.sys.oplus.cvt.debug.flags           u:object_r:opluscvt_prop:s0
+sys.oplus.cvt.manager                       u:object_r:opluscvt_prop:s0
+sys.oplus.cvt.unwind                        u:object_r:opluscvt_prop:s0
+sys.oplus.cvt.traced                        u:object_r:opluscvt_prop:s0
+sys.oplus.cvt.enable                        u:object_r:opluscvt_prop:s0
+ro.oplus.cvt.manager                        u:object_r:opluscvt_prop:s0
+ro.oplus.bpf.region.support                 u:object_r:opluscvt_prop:s0
+persist.sys.oplus.cvt.customize             u:object_r:opluscvt_prop:s0
+persist.oplus.timing.stack.enable           u:object_r:opluscvt_prop:s0
+persist.oplus.customize.stack.sample.period u:object_r:opluscvt_prop:s0
+#endif /* OPLUS_FEATURE_LIBBPF */
+
+#ifdef OPLUS_DEX_RE_LAYOUT
+#fengke@ANDROID.FRAMEWORK, 2026/05/15, add for oplus dex relayout
+persist.debug.oplus_jdwp.enabled            u:object_r:oplus_dex_prop:s0
+#endif /* OPLUS_DEX_RE_LAYOUT */
+
+#ifdef HMBIRD_SCHED_BPF
+#Lijiang@BSP.KERNEL.III 2025/08/01, Add for hmbird
+sys.oplus.hmbird.manager.enable                      u:object_r:opluscvt_prop:s0
+sys.oplus.hmbird.manager.start.time.count            u:object_r:opluscvt_prop:s0
+persist.sys.oplus.hmbird.bpf.scene.attached          u:object_r:opluscvt_prop:s0
+persist.sys.oplus.hmbird.record.ota.version          u:object_r:opluscvt_prop:s0
+persist.sys.oplus.hmbird.bpf.hmbird_ii.panic.count   u:object_r:opluscvt_prop:s0
+persist.sys.oplus.hmbird.bpf.multimedia.panic.count  u:object_r:opluscvt_prop:s0
+persist.sys.oplus.hmbird.bpf.camerascene.panic.count u:object_r:opluscvt_prop:s0
+#endif /* HMBIRD_SCHED_BPF */
+
+#ifdef OPLUS_FEATURE_OCD
+#fengke@ANDROID.FRAMEWORK, 2024/11/07, add ocd
+persist.sys.ocd.debug.config                u:object_r:exported_system_prop:s0
+ro.sys.ocd.feature.config                   u:object_r:exported_system_prop:s0
+persist.sys.ocd.feature.config              u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_OCD */
+
+#ifdef OPLUS_FEATURE_BINDER_LESS
+#Howard@ANDROID.FRAMEWORK/fengke@ANDROID.FRAMEWORK, 2025/10/23, add for binder less
+ro.sys.binder.less.config                   u:object_r:exported_system_prop:s0
+persist.sys.binder.less.config              u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_BINDER_LESS */
+
+#fangqiurong@BSP.CPU, 2024/05/06, add for enable mem_corruption_check
+sys.oplus.mem_corruption_check.enable u:object_r:mem_corruption_check_prop:s0
+
+#ifdef OPLUS_FEATURE_BTAUDIO_DYNAMIC
+#YangJie@MULTIMEDIA.AUDIOSERVER.Base, 2023/3/15, add for urlc
+#change btaudiohal samplerate && format with song source
+persist.bluetooth.a2dp.urlcoutputdyn u:object_r:exported_system_prop:s0
+persist.btaudio.urlc.dynamic u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_FFMPEG_INTEGRATION
+#zhangshunhua@MULTIMEDIA.MEDIASERVER.PLAYER, 2023/06/06, Add for remove ffmpeg
+ro.oplus.ffmpeg.enable u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_BUG_COMPATIBILITY
+#HuXin@MULTIMEDIA.MEDIASERVER.PLAYER, 2024/04/03, Add prop for update top activity name
+sys.oplus.video.top.activity.name   u:object_r:oplus_video_prop:s0
+#endif /* OPLUS_BUG_COMPATIBILITY */
+
+#ifdef OPLUS_FEATURE_STORAGE_COMPRESSDEDUP
+#ShengYong@BSP.Storage.FS, 2023/07/11 add for file compression & dedup
+oplus.compressdedup u:object_r:exported_system_prop:s0
+#endif
+
+#fuziqing@Media, 2023/07/21, add for boot led switch
+persist.oplus.display.boot_led_enable   u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_TP_BASIC
+#Qicai.gu@BSP.TP.BASIC, 2023/08/1, add some selinux config for touch daemon
+persist.sys.tpic.num              u:object_r:oplus_bsp_prop:s0
+persist.sys.log.user              u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_THEIA
+#Weixiang.Wang@BSP.STABILITY, 2023/10/08, add for wmreboot & reboot statistic
+persist.oplus.theia.wmreboot    u:object_r:system_oplus_theia_prop:s0
+persist.oplus.theia.reboot      u:object_r:system_oplus_theia_prop:s0
+persist.oplus.theia.enable_suspend_resume_monitor      u:object_r:system_oplus_theia_prop:s0
+persist.oplus.theia.enable_kp_freeze_detect      u:object_r:system_oplus_theia_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_CHG_BASIC
+#Andy.Huang@BSP.CHG.GAUGE, 2023/09/11 add for support quickboot.
+ro.oplus.charger.mode u:object_r:exported_system_prop:s0
+#endif OPLUS_FEATURE_CHG_BASIC
+
+#ifdef OPLUS_FEATURE_UAD
+#Yaoyanbing@PERFORMANCE, 2024/04/08
+persist.oplus.osense.uaf_key_thread_enable  u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_UAD */
+
+#yangwenbo@kernel.mm, 2024/03/01, add for enable mem_test_tools
+sys.oplus.mem_test_tools.enable u:object_r:mem_test_tools_prop:s0
+
+#yangwenbo@kernel.mm, 2026/02/25, add for enable mm alloc profiling
+ro.sysctl.vm.mem_profiling u:object_r:mem_profiling_prop:s0
+
+#ifdef OPLUS_FEATURE_STORAGE_TMPSTOR
+#Fuping.He@BSP.STORAGE,2024/4/25, add for tmpstor
+storage.feature.tmpstor    u:object_r:oplus_storage_tmpstor_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_SATELLITE_COMM
+#zengjunyong@NETWORK.ARCH, 2023/11/15, add for satellite for download
+#endif /* OPLUS_FEATURE_SATELLITE_COMM */
+
+#ifdef OPLUS_FEATURE_ABNORMAL_REBOOT_RECORD
+#Tongyang.Xu@TECH.BSP.Stability，2024/06/28, add for oplus_abnormal_reboot_record
+persist.sys.oplus.after_factory_clear_abnormalreboot_count    u:object_r:oplus_bsp_prop:s0
+persist.sys.oplus.total_abnormalreboot_count                  u:object_r:oplus_bsp_prop:s0
+persist.sys.oplus.need_log                                    u:object_r:oplus_bsp_prop:s0
+persist.sys.oplus.abnormalreboot_type                         u:object_r:oplus_bsp_prop:s0
+sys.oplus.abnormalreboot_type                                 u:object_r:oplus_bsp_prop:s0
+persist.sys.oplus.clear_abnormalreboot                        u:object_r:oplus_bsp_prop:s0
+sys.oplus.abnormal_reboot_record                              u:object_r:oplus_bsp_prop:s0
+persist.sys.oplus.clear_dump_pmic_count                       u:object_r:oplus_bsp_prop:s0
+persist.sys.oplus.total_abnormalreboot_count_neras            u:object_r:oplus_bsp_prop:s0
+persist.sys.oplus.battery_high_temp                           u:object_r:oplus_bsp_prop:s0
+
+#ifdef OPLUS_FEATURE_AGING_TEST
+sys.is_aging_test.enable u:object_r:exported_system_prop:s0
+#endif
+
+#Chunbo.Gao@ANDROID.BIOMETRICS 2025/01/10, Property that tracks keystore shared secret negotitation
+keystore.shared_secret_negotiated u:object_r:keystore_shared_secret_prop:s0 exact bool
+
+#yaoqinwei@BSP.Kernel.Sched, 2024/08/19,Add for oplus_sched_corectl
+
+#suenbiao@Android.PMS，2024/08/06, add for non-64bit platofmr support 32bit apps
+
+#MaFei@PERFORMANCE, 2025/3/10, add for RUS controls whether oplus_theia starts automatically or not
+
+#LiGuoFeng@MULTIMEDIA, 2024/10/31, add for aod eyeprotect
+ro.oplus.aod_eyeprotect_support    u:object_r:exported_system_prop:s0
+
+#zhuchengang1@MULTIMEDIA.DISPLAY.SERVICE, 2024/12/09, add for boostmode
+
+#ifdef OPLUS_FEATURE_STORAGE
+#Junjin.He@BSP.STORAGE,2024/7/5, add for OTG/SD
+persist.sys.oplus.storage.otg_optimize    u:object_r:oplus_storage_otg_optimize_prop:s0
+#endif
+
+
+#ifdef OPLUS_FEATURE_HDR_UNIFORM
+#Sunqinhua@MULTIMEDIA.MEDIASERVER.PLAYER, 2024/11/24, add for GPU hdr effect same as DPU
+#endif /*OPLUS_FEATURE_HDR_UNIFORM*/
+
+#ifdef OPLUS_SUPPORT_VOLD_TB_EXT
+#Fuping.He@BSP.STORAGE,2025/2/5, add for occupied.f2fs
+persist.sys.oplus.storage.occupied    u:object_r:oplus_storage_occupied_prop:s0
+sys.oplus.storage.occupied.    u:object_r:oplus_storage_occupied_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_IO_optimization
+#Kunpeng.Yang@BSP.Kernel.FS, 2025/02/18, Add for io optimization tuning
+persist.sys.io.optimization.enabled u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_IO_optimization */
+
+#LiGuoFeng@MULTIMEDIA, 2024/11/14, add for GPU for color inversion
+
+#ifdef OPLUS_FEATURE_RESCTRL
+#Felix.Songg@BSP.Kernel.Storage, 2025/04/17, Add for oplus resctrl-iolimit tuning
+persist.sys.io.oplus_resctrl.enabled u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_RESCTRL */
+
+#ifdef OPLUS_FEATURE_VIDEO_SCREENSHOT_DUMP_OUTPUT
+#liuxiaofo@MULTIMEDIA.MMSERVER.PLAYER, 2025/01/07, add for screen shot dump video output
+#endif
+
+#ifdef OPLUS_FEATURE_IO_priority
+#Yongpeng.Yang@BSP.Kernel.Storage, 2025/04/17, Add for io priority tuning
+persist.sys.io.priority.enabled u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_IO_priority */
+
+#ifdef OPLUS_FEATURE_UFSHID
+#Felix.Songg@BSP.Kernel.Storage, 2025/04/17, Add for new chip ufshid tuning
+persist.sys.chip.ufshid.enable u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_UFSHID_BIGDATA
+#Felix.Songg@BSP.Kernel.Storage, 2025/04/17, Add for ufshid bigdata support
+persist.sys.chip.ufshid.bigdata u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_RESCTRL_BIGDATA
+#Felix.Songg@BSP.Kernel.Storage, 2025/04/17, Add for resctrl-io bigdata support
+persist.sys.io.oplus_resctrl.bigdata u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_FASTDISCARD
+#Felix.Songg@BSP.Kernel.Storage, 2025/04/17, Add for oplus resctrl-iolimit tuning
+persist.sys.oplus.fastdiscard.enable u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_DOLBY_VISION
+#WangZhikun@MULTIMEDIA.MMSERVER.PLAYER 2525/06/20, 9398645, Add for dolby vision multi-configuration
+#endif
+
+#ifdef OPLUS_FEATURE_FULLDUMP_BACK_SHRINK
+persist.sys.oplus.ordump.shrinkdump u:object_r:oplus_bsp_prop:s0
+#endif
+
+#HuangJianBao@Camera 2025/12/18,Add for camera SAT fallback detect
+
+#Shuai.li@Securirty 2026/5/13,Add for guid
+
+#caizhirong@NETWORK.DATA, 2026/03/03, add oplus net bpf loaded property
+oplus.net.bpf.loaded u:object_r:oplus_net_bpf_prop:s0 exact bool
+
+#Tongyang.Xu@BSP.stability, 2026/4/13, add for oplus KillBadProcController
+sys.oplus.start_dump_pid_cmdline     u:object_r:oplus_bsp_prop:s0
+sys.oplus.finish_dump_pid_cmdline    u:object_r:oplus_bsp_prop:s0
+
+#Rui Wang@BSP.Secure for RKP
+
+
+#ifdef OPLUS_FEATURE_BOOT_MONITOR
+# Liuqinghua@BSP.STABILITY, 2026/08/10, boot_monitor_service external gate
+persist.sys.boot_monitor.mode  u:object_r:boot_monitor_prop:s0
+#endif /* OPLUS_FEATURE_BOOT_MONITOR */
+#line 1 "out/soong/.intermediates/system/sepolicy/contexts/system_ext_property_contexts/android_common/qssi/newline"
+
+#line 1 "vendor/oplus/system/sepolicy/ossi_qcom/private/property_contexts"
+
+#ifdef 
+#Yaohong.Guo@ANDROID.PMS, 2020-04-24, add for allow app set oplus property_service
+# OPLUS properties
+oppo.bootsound.file      u:object_r:exported_system_prop:s0
+oppo.eng.factory.no      u:object_r:exported_system_prop:s0
+
+#ifdef
+#Guohaiyue@CONNECTIVITY.WIFI.HARDWARE.FTM, 2021/07/22, Add for engineermode setprop
+oplus.wifi.engineer.test   u:object_r:exported_system_prop:s0
+#endif
+
+oplus.camera.device.state    u:object_r:exported_system_prop:s0
+oplus.camera.dualLEDCalibrationMode    u:object_r:exported_system_prop:s0
+oplus.fingerprint.algo.version    u:object_r:exported_system_prop:s0
+oplus.fpc.sw.version    u:object_r:exported_system_prop:s0
+oplus.goodix.fp    u:object_r:exported_system_prop:s0
+oplus.joystick.config    u:object_r:exported_system_prop:s0
+oplus.optical.goodix.fp    u:object_r:exported_system_prop:s0
+oplus.software.radio.init_tmobile_property    u:object_r:exported_system_prop:s0
+oplus.wfd.perf    u:object_r:exported_system_prop:s0
+oplus.wfd.video-format    u:object_r:exported_system_prop:s0
+oplus.wfd.video-resolution    u:object_r:exported_system_prop:s0
+oplus.wifi.bouygue_wifi_added    u:object_r:exported_system_prop:s0
+oplus.wifi.ftm    u:object_r:exported_system_prop:s0
+oplus.wifi.passpoint_feature_enable    u:object_r:exported_system_prop:s0
+oplus.wifi.passpoint_logic_control_test    u:object_r:exported_system_prop:s0
+oplus.wifi.privatedns_status    u:object_r:exported_system_prop:s0
+oplus.wifi.rakuten_wifi_added    u:object_r:exported_system_prop:s0
+oplus.wifi.singtel_wifi_added    u:object_r:exported_system_prop:s0
+oplus.wifi.swisscom_wifi_added    u:object_r:exported_system_prop:s0
+oplus.wifi.thailand_true_wifi_added    u:object_r:exported_system_prop:s0
+oplus.wifi.thailand_truemove_wifi_added    u:object_r:exported_system_prop:s0
+oplus.wifi.thailand_wifi_added    u:object_r:exported_system_prop:s0
+oplus.wifi.turkcell_wifi_added    u:object_r:exported_system_prop:s0
+
+#zhangshiyang@Camera.app, 2021/08/02, add for video beauty prop
+oplus.video.beauty.    u:object_r:exported_system_prop:s0
+oppo.video.beauty.    u:object_r:exported_system_prop:s0
+
+#android property
+ro.oppo.mtk_gps_mpe    u:object_r:exported_default_prop:s0
+ro.oppo.version    u:object_r:exported_default_prop:s0
+ro.oppo.ad_test_sys    u:object_r:exported_system_prop:s0
+ro.oppo.disable_ct_app_path    u:object_r:exported_system_prop:s0
+ro.oppo.engineering.factory.Android_prop_test    u:object_r:exported_system_prop:s0
+ro.oppo.nw.singlecard    u:object_r:exported_system_prop:s0
+ro.oppo.operator    u:object_r:exported_system_prop:s0
+ro.oppo.region.netlock    u:object_r:exported_system_prop:s0
+ro.oppo.regionmark    u:object_r:exported_system_prop:s0
+ro.oppo.opt_enabled    u:object_r:exported_system_prop:s0
+ro.oppo.euex.country    u:object_r:exported_system_prop:s0
+
+ro.oplus.display.osie.hqv    u:object_r:exported_system_prop:s0
+ro.oplus.image.my_carrier.version    u:object_r:exported_system_prop:s0
+ro.oplus.normal_boot_mode    u:object_r:exported_system_prop:s0
+ro.oplus.platform.audio.bitrate    u:object_r:exported_system_prop:s0
+ro.oplus.platform.hqv.support.app    u:object_r:exported_system_prop:s0
+
+#bsp property
+sys.oppo.bsp.           u:object_r:oplus_bsp_prop:s0
+persist.oplus.bsp.       u:object_r:oplus_bsp_prop:s0
+
+#ifdef OPLUS_FEATURE_FACTORY_UDID
+#endif /* OPLUS_FEATURE_FACTORY_UDID */
+
+#ifdef OPLUS_FEATURE_SES
+#Enco.Yuan@NETWORK.IMS.103645, 2021/08/24, Add for O2 SES system_ses_prop property type [OCR.103645.4.Telefonica.UK]
+#endif /*OPLUS_FEATURE_SES*/
+
+#BSP property
+persist.report.       u:object_r:oplus_bsp_prop:s0
+persist.sys.oplus.ordump.idx       u:object_r:oplus_bsp_prop:s0
+
+#mashaolong@Apps.InputMethod, 2018/02/02, add for gboard input method
+ro.com.google.ime.       u:object_r:gboard_prop:s0
+#endif
+
+#ifdef
+#Yugang.Ma@PSW.MM.MediaServer.Player, 2018/12/20, add for hqv feature
+#endif
+
+#ifdef OPLUS_FEATURE_LOGKIT
+#Junhao.Liang@ANDROID.DEBUG.1080426, 2018/12/04, Add for persist.vendor.enable_ramdumps
+#endif /*OPLUS_FEATURE_LOGKIT*/
+
+ro.build.display.full_id u:object_r:exported_default_prop:s0
+gr.use.leader u:object_r:exported_default_prop:s0
+gr.apk.number u:object_r:exported_default_prop:s0
+gr.download.url u:object_r:exported_default_prop:s0
+ro.oplus.vendor.display.notsupport_wcg u:object_r:exported_default_prop:s0
+persist.bluetooth.fwloglevel u:object_r:exported_bluetooth_prop:s0
+persist.bluetooth.hostloglevel u:object_r:exported_bluetooth_prop:s0
+
+#ifdef 
+#Liangwen.Ke@PSW.CN.BT.Basic.Customize.2120948, 2019/06/26,
+#Add for supporting QC firmware update by sau_res
+persist.bluetooth.soc.alwayson u:object_r:exported_bluetooth_prop:s0
+persist.bluetooth.firmware.update u:object_r:exported_bluetooth_prop:s0
+#endif
+
+persist.sys.oppo.region u:object_r:exported_system_prop:s0
+persist.sys.debuglog.config u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_DEVICE_LOG
+#ZhuYan@NETWORK.RF, 2020/12/22, Add for mdmlog config prop
+persist.sys.mdmlog.config u:object_r:exported_system_prop:s0
+ro.oplus.diag.adpl_enable_by_default u:object_r:exported_system_prop:s0
+#endif
+
+sys.oppo.gift u:object_r:exported_system_prop:s0
+persist.sys.enable.kneuron u:object_r:exported_system_prop:s0
+persist.sys.enable.neo u:object_r:exported_system_prop:s0
+persist.sys.elsa.enable u:object_r:exported_system_prop:s0
+persist.sys.elsa.kernel_enable u:object_r:exported_system_prop:s0
+
+#YaJun.Li@PSW.MM.AudioServer.FrameWork, 2021/07/27, add for record and playback audio scene
+sys.oplus.mm.record.type u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef
+#Xiao.Liang@PSW.CN.WiFi.Basic.Log.1072015, 2018/10/22, Modify for collecting wifi driver log
+persist.sys.com.oplus.debug.time  u:object_r:exported_system_prop:s0
+oppo.wifi.ftm                    u:object_r:exported_system_prop:s0
+persist.sys.wifipacketlog.state  u:object_r:exported_system_prop:s0
+persist.sys.wifipktlog.buffsize  u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_BTAUDIO_BINAURAL_RECORD
+#WangDong@MULTIMEDIA.AUDIOSERVER.FRAMEWORK, 2021/11/29, add for Binaural Record RUS control
+persist.sys.oplus.bt.binaural_record u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_BTAUDIO_BINAURAL_RECORD */
+
+#ifdef 
+#Xiao.Liang@PSW.CN.WiFi.Basic.SoftAP.1610391, 2018/10/30, Modify for reading client devices name from /data/misc/dhcp/dnsmasq.leases
+oppo.wifi.softap.readleases             u:object_r:exported_system_prop:s0
+#endif
+
+#Yong.Zhu@Camera, 2022/11/3, Add for camera hal get property
+persist.sys.oplus.autotest.monkeyRunning  u:object_r:exported_system_prop:s0
+
+#Natao.Lin@Camera, 2018/11/01, Add for camera hal set property
+persist.oppo.memleak.enable               u:object_r:exported_system_prop:s0
+persist.sys.oppo.displaymetrics           u:object_r:exported_system_prop:s0
+persist.aec.manual.mode                   u:object_r:exported_system_prop:s0
+persist.iris.skip.frame                   u:object_r:exported_system_prop:s0
+persist.iris.lunch.frame                  u:object_r:exported_system_prop:s0
+persist.skip.frame.app                    u:object_r:exported_system_prop:s0
+persist.watermark.dumpimg                 u:object_r:exported_system_prop:s0
+persist.ipe.debug                         u:object_r:exported_system_prop:s0
+persist.debug.camera.overrideLogLevels    u:object_r:exported_system_prop:s0
+persist.ois.servoOn.enable                u:object_r:exported_system_prop:s0
+persist.qcom.camera.log_level             u:object_r:exported_system_prop:s0
+persist.sys.log.ae                        u:object_r:exported_system_prop:s0
+persist.sys.log.af                        u:object_r:exported_system_prop:s0
+persist.sys.log.awb                       u:object_r:exported_system_prop:s0
+persist.sys.log.offline                   u:object_r:exported_system_prop:s0
+
+#Di.Wang@Camera, 2020/7/29, Add for camera hal set property debugexif
+persist.sys.log.debugexif                 u:object_r:exported_system_prop:s0
+
+#jiangyi1@Camera, 2021/6/28, Add for new logkit tools set camera scene
+persist.front.skipdisplay.enable          u:object_r:exported_system_prop:s0
+
+#add for logmask
+persist.sys.camera.hallog.mask            u:object_r:exported_system_prop:s0
+cam.algo.pd.loglevel                      u:object_r:exported_system_prop:s0
+cam.algo.af.loglevel                      u:object_r:exported_system_prop:s0
+cam.algo.aec.loglevel                     u:object_r:exported_system_prop:s0
+cam.algo.awb.loglevel                     u:object_r:exported_system_prop:s0
+cam.algo.occe3a.loglevel                  u:object_r:exported_system_prop:s0
+cam.algo.AWBAdapter.loglevel              u:object_r:exported_system_prop:s0
+
+oppo.debug.night.ev.offset                u:object_r:exported_system_prop:s0
+oppo.camera.slogan.yuvpath                u:object_r:exported_system_prop:s0
+
+#Zhangqun.Xu@Camera, 2021/6/24, Add for camera set property
+persist.camera.assert.panic               u:object_r:exported_system_prop:s0
+persist.camera.OverrideLogLevels          u:object_r:exported_system_prop:s0
+persist.camera.logVerboseMask             u:object_r:exported_system_prop:s0
+persist.camera.logInfoMask                u:object_r:exported_system_prop:s0
+persist.camera.logWarningMask             u:object_r:exported_system_prop:s0
+persist.camera.dumpimg                    u:object_r:exported_system_prop:s0
+persist.camera.stats.aec.debug            u:object_r:exported_system_prop:s0
+persist.camera.stats.awb.debug            u:object_r:exported_system_prop:s0
+persist.camera.stats.af.debug             u:object_r:exported_system_prop:s0
+persist.camera.hal.debug                  u:object_r:exported_system_prop:s0
+persist.camera.mci.debug                  u:object_r:exported_system_prop:s0
+persist.camera.mmstill.logs               u:object_r:exported_system_prop:s0
+persist.camera.iface.logs                 u:object_r:exported_system_prop:s0
+persist.camera.cpp.debug.mask             u:object_r:exported_system_prop:s0
+persist.camera.spdebug                    u:object_r:exported_system_prop:s0
+persist.camera.sensor.debug               u:object_r:exported_system_prop:s0
+persist.camera.acpp.debug                 u:object_r:exported_system_prop:s0
+persist.camera.fbdump                     u:object_r:exported_system_prop:s0
+persist.camera.blurless.log               u:object_r:exported_system_prop:s0
+persist.camera.bokeh.debugcap             u:object_r:exported_system_prop:s0
+persist.camera.upscale.dump               u:object_r:exported_system_prop:s0
+persist.camera.face.blur                  u:object_r:exported_system_prop:s0
+persist.camera.ocam.dump                  u:object_r:exported_system_prop:s0
+persist.camera.ashdr.debug                u:object_r:exported_system_prop:s0
+persist.camera.asllhdr.debug              u:object_r:exported_system_prop:s0
+persist.camera.picbest.debug              u:object_r:exported_system_prop:s0
+persist.camera.stats.haf.debug            u:object_r:exported_system_prop:s0
+oppo.camera.pid                           u:object_r:exported_system_prop:s0
+
+#dengxin@CAMERA, 20250508, Add for camera remote dump
+camera.feature.remote.enable              u:object_r:exported_system_prop:s0
+camera.remote.dump.starttime              u:object_r:exported_system_prop:s0
+
+camera.hal.remote.pipelineR2Y             u:object_r:exported_system_prop:s0
+camera.hal.remote.pipelineY2Y             u:object_r:exported_system_prop:s0
+camera.hal.remote.pipelineY2J             u:object_r:exported_system_prop:s0
+camera.hal.remote.pipelineMFXX            u:object_r:exported_system_prop:s0
+camera.hal.remote.pipelineZSL             u:object_r:exported_system_prop:s0
+camera.hal.remote.pipelineOther           u:object_r:exported_system_prop:s0
+
+camera.hal.remote.nodeIPE                 u:object_r:exported_system_prop:s0
+camera.hal.remote.nodeBPS                 u:object_r:exported_system_prop:s0
+camera.hal.remote.nodeOPE                 u:object_r:exported_system_prop:s0
+camera.hal.remote.nodeJPEG                u:object_r:exported_system_prop:s0
+camera.hal.remote.nodeOther               u:object_r:exported_system_prop:s0
+
+camera.aps.remote.turbohdr                u:object_r:exported_system_prop:s0
+camera.aps.remote.hybridraw               u:object_r:exported_system_prop:s0
+camera.aps.remote.aimoon                  u:object_r:exported_system_prop:s0
+camera.aps.remote.bokeh                   u:object_r:exported_system_prop:s0
+camera.aps.remote.singleportrait          u:object_r:exported_system_prop:s0
+camera.aps.remote.supertext               u:object_r:exported_system_prop:s0
+camera.aps.remote.watermark               u:object_r:exported_system_prop:s0
+camera.aps.remote.textenhance             u:object_r:exported_system_prop:s0
+
+oppo.front.switch.res                     u:object_r:exported_system_prop:s0
+oppo.open.camera.name                     u:object_r:exported_system_prop:s0
+ro.build.flavor                           u:object_r:exported_system_prop:s0
+ro.camera.attr.detect.enable              u:object_r:exported_system_prop:s0
+camera.disable_zsl_mode                   u:object_r:exported_system_prop:s0
+adrc.gain                                 u:object_r:exported_system_prop:s0
+darkboost.gain                            u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef 
+#Weican.Zhao@PSW.NW.EM, 2018/11/20, add for minidump selinux policy
+persist.sys.enable_modem_dump u:object_r:exported_system_prop:s0
+persist.sys.modem.path        u:object_r:exported_system_prop:s0
+#endif
+
+#WuXiaoyu@NETWORK.ARCH, 2022/09/26, add for omcf
+
+#ifdef 
+#Xiao.Liang@CN.WiFi.Basic.1568258, 2018/11/30, Add for wifi sniffer service on Android P
+oppo.wifi.sniffer.copysnifferlog  u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_SENSOR
+#tangjh@PSW.BSP.SENSOR, 2020/07/29, add for uploader slpi subsystem ramdump
+persist.sys.enable_slpi_dump  u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef 
+#Haiping.Zhong@ANDROID.BUILD, 2019/11/07, Add for set logd prop
+persist.oplus.logd.kernel    u:object_r:exported_system_prop:s0
+#endif
+
+#linzhangru@PSW.TECH, 2019/11/30, add for sau power key detection
+sys.bootfinish.timestamp    u:object_r:exported_system_prop:s0
+sys.sr.reboot_reason        u:object_r:exported_system_prop:s0
+persist.sys.sr_start        u:object_r:exported_system_prop:s0
+persist.sys.sr_end          u:object_r:exported_system_prop:s0
+persist.sys.sau_from_ver    u:object_r:exported_system_prop:s0
+persist.sys.sau_to_ver      u:object_r:exported_system_prop:s0
+persist.sys.rbsreason       u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_ENGINEERTOOLS
+
+#ifdef OPLUS_FEATURE_WIFI_DUMP
+#JiaoBo@CONNECTIVITY.WIFI.HARDWARE.CRASH.1162003, 2018/7/02
+#add for wifi dump related log collection and DCS handle, dynamic enable/disable wifi core dump, offer trigger wifi dump API.
+persist.sys.oplus.wifi.fulldump.enable u:object_r:exported_system_prop:s0
+#endif  /* OPLUS_FEATURE_WIFI_DUMP */
+
+#ifdef OPLUS_FEATURE_WIFI_SILENCERECOVERY
+#JiaoBo@CONNECTIVITY.WIFI.BASIC.SWITCH.200809, 2020/07/20
+#Add for: wifi driver recovery
+sys.oplus.wifi.reloaddriver  u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_WIFI_SILENCERECOVERY */
+
+#ifdef OPLUS_BUG_DEBUG
+#GaoShangxiu@CONNECTIVITY.BT.A2DP, 2021/02/25, notify pending time base on property
+persist.sys.bt.a2dp.pendingtime     u:object_r:exported_system_prop:s0
+#endif  /* OPLUS_BUG_DEBUG */
+
+#ifdef OPLUS_FEATURE_AGINGTEST
+#Hong.Zhang@TECH.BSP.Stability.Agingtest, 2020/07/28, Add for agingtest CPU fix test
+#endif /* OPLUS_FEATURE_AGINGTEST */
+
+gf.debug.dump_data       u:object_r:oppo_fingerprint_prop:s0
+gf.debug.dump_talog_data u:object_r:oppo_fingerprint_prop:s0
+
+#cherukuri.teja@BSP.Fingerprint, 2021/09/28 add for side fp
+#zhangjian@BSP.Security.basic 2021/11/01, Add for jiiov Fingerprint
+#endif
+oplus.fingerprint.factory u:object_r:oppo_fingerprint_prop:s0
+oplus.fingerprint.gf.package.version u:object_r:oppo_fingerprint_prop:s0
+oplus.fingerprint.qrcode.support u:object_r:oppo_fingerprint_prop:s0
+oplus.fingerprint.qrcode.value u:object_r:oppo_fingerprint_prop:s0
+
+#ifdef OPLUS_FEATURE_SECURITY_COMMON
+#Dongnan.Wu@BSP.Security.Basic, add for get rpmb enable state
+#endif /* OPLUS_FEATURE_SECURITY_COMMON */
+
+#ifdef OPLUS_FEATURE_HEALTHINFO
+#Zhiwen.Li@TECH.Framework.Performance, 2021/01/25,
+#add for qualityprotect
+sys.oplus.healthinfo.fore.      u:object_r:oplus_health_prop:s0
+
+#ifdef 
+#zhangliqun@PSW.CN.WiFi.Production.NA, 2018/11/14,
+#add for factory set property
+#endif
+
+#ifndef OPLUS_BUG_COMPATIBILITY
+#KeXiang@CONNECTIVITY.WiFi.Basic, 2021/11/11,
+persist.sys.oplus.wifi.fail.count      u:object_r:exported_system_prop:s0
+persist.sys.oplus.wifi.latestDisable.time      u:object_r:exported_system_prop:s0
+#endif /* OPLUS_BUG_COMPATIBILITY */
+
+#ifdef OPLUS_FEATURE_VPP
+#LiuShang@MULTIMEDIA.Display.VFX, 2021/08/17, Add for vedio display post process
+debug.vendor.vfx.dppeffect.enable    u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_VPP */
+
+# Jerome.deng add for Sprint Chameleon properties
+ro.home.operator.carrierid              u:object_r:system_prop:s0
+ro.cdma.home.operator.numeric           u:object_r:system_prop:s0
+ro.cdma.home.operator.alpha             u:object_r:system_prop:s0
+op.carrierid                            u:object_r:system_prop:s0
+
+#ifdef OPLUS_FEATURE_POWER_MONITOR
+#WenlongHe@BSP.POWER ,2021/05/15, Add for power monitor feature control
+sys.opluspm.enable    u:object_r:exported_system_prop:s0
+sys.opluspcm.enable     u:object_r:exported_system_prop:s0
+persist.sys.opluspm.enable    u:object_r:exported_system_prop:s0
+persist.sys.opluspcm.enable     u:object_r:exported_system_prop:s0
+sys.oplus.rpmh.trigger_dump     u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_POWER_MONITOR */
+
+#huihuan@Apps, 2021/07/28, add for set sys.oplus.gesturewakeup
+sys.oplus.gesturewakeup                 u:object_r:exported_system_prop:s0
+
+# dynamic cmdline GAIA enable switch, one-shot apply/clear triggers, and cleared state
+persist.sys.oplus.dyn_cmdline.enable    u:object_r:exported_system_prop:s0
+persist.sys.oplus.dyn_cmdline.cleared   u:object_r:exported_system_prop:s0
+sys.oplus.dyn_cmdline.apply             u:object_r:exported_system_prop:s0
+sys.oplus.dyn_cmdline.clear             u:object_r:exported_system_prop:s0
+
+#xuchen@Camera, 2022/11/14, always on log, Add for selinux permission
+persist.sys.camera.lao.enable           u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_HARDWARE_RADIO_QCRILD
+#Xiaoyu.Wu@Network.ARCH, 2022/10/25, Add for Qcril-nr daemon shutdown
+persist.radio.oplus.qcrild_start u:object_r:radio_control_prop:s0 exact int
+#endif /* OPLUS_HARDWARE_RADIO_QCRILD */
+
+#wangalei@APP.SYSTEMUI.2378778 2021/10/18, Add for selinux permission
+oplus.battery.warning.allow      u:object_r:exported_system_prop:s0
+
+#zhongzining@CONNECTIVITY.BT.Basic.2634708 2021/11/26, Add for hal_bluetooth can read this property
+ro.build.oplus_nv_id u:object_r:exported_default_prop:s0
+
+#ifdef OPLUS_BUG_STABILITY
+#lijilou@SYSTEM.STABILITY.2360415 2021/12/03, Add for selinux permission
+ro.odm.hw_version.us     u:object_r:exported_system_prop:s0
+#endif /* OPLUS_BUG_STABILITY */
+
+#ifdef OPLUS_FEATURE_VIDEOLOGKIT
+#dongdong.ge@PSW.MM.MediaServer.Player, 2021/12/06, Add for video codec log
+#endif /*OPLUS_FEATURE_VIDEOLOGKIT*/
+
+#ifdef OPLUS_FEATURE_DOLBY_VISION_DPU
+#WangZhikun@MULTIMEDIA.MediaServer.Player, 2023/09/06, Add for dolby vision dpu sdk integration
+#endif /*OPLUS_FEATURE_DOLBY_VISION_DPU*/
+
+#ifdef OPLUS_FEATURE_GPS_PRECISE_LOCATION
+#Sichao.Ye@CONNECTIVITY.GPS.FEATURE.PRECISE_LOCATION, 2022/05/10, Add high precise location support
+persist.sys.oplus.gps.    u:object_r:exported_system_prop:s0
+sys.oplus.location.precise    u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_GPS_PRECISE_LOCATION */
+
+#Wei.Dai@BSP.Security.Basic, add for get widevine key state
+sys.oplus.widevinekey.state u:object_r:powerctl_prop:s0
+#endif /* OPLUS_FEATURE_SECURITY_COMMON */
+
+#ifdef OPLUS_FEATURE_VIDEO_AUDIO_VOLUME_ENHANCEMENT
+#Jianchuan.ye @MULTIMEDIA.AUDIOSERVER.BASE,add for video_audio_volume_enhancement
+persist.op_video_audio_volume_enhancement_nc_switch u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_VIDEO_AUDIO_VOLUME_ENHANCEMENT */
+
+#haotian.cai@bsp.secure 2024/09/26 add for facerecognition detectrepair
+persist.sys.face.hardware.unavailable  u:object_r:exported_system_prop:s0
+
+#Qijia.Zhou@BSP.Security.Basic, add for get ftm mode
+sys.oplus_ftm_mode u:object_r:exported_system_prop:s0
+
+#ifdef OPLUS_FEATURE_CAMERA_COMMON
+#jihan.xiao@Camera, 2021/12/24,add for camera rotate
+sys.multiwin_for_camera  u:object_r:exported_system_prop:s0
+sys.multiwin_for_camera_ds u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_CAMERA_COMMON */
+
+#ifdef OPLUS_DISPLAY_FEATURE
+#Yaqiang.Shi@RM.Display, add for display
+ro.oplus.display.forbid.refresh.change      u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_DISPLAY_FEATURE
+#Yangwei@MULTIMEDIA.Display.LCD, add for display
+persist.oplus.display.vrr.adfr      u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_DISPLAY_FEATURE
+#guoyifang@MULTIMEDIA.Display.LCD, add for display
+persist.oplus.display.single.pulse.support.pwm      u:object_r:exported_system_prop:s0
+#endif
+
+#ifdef OPLUS_FEATURE_CAMERA_COMMON
+#Zhiwei.Chen@Camera.IQ, 2023/3/22, Add for camera app visual debug dump
+persist.camera.exif3a.decompress  u:object_r:exported_system_prop:s0
+persist.camera.exif3a.expandsize  u:object_r:exported_system_prop:s0
+aec.custom.log.level  u:object_r:exported_system_prop:s0
+com.oplus.turbo.fusion.refframe.dump  u:object_r:exported_system_prop:s0
+com.oplus.turbo.fusion.log  u:object_r:exported_system_prop:s0
+persist.camera.aps.snapshotalgo.dumpenable  u:object_r:exported_system_prop:s0
+persist.camera.aps.single.portrait.dumpenable  u:object_r:exported_system_prop:s0
+persist.camera.super.debug  u:object_r:exported_system_prop:s0
+#shitianyu@camera.HAL,2023/4/14,add for new thermal control
+sys.oplus.high.performance       u:object_r:exported_system_prop:s0
+#endif /* OPLUS_FEATURE_CAMERA_COMMON */
+
+#ifdef OPLUS_FEATURE_OTA
+#Ye.Shaokun@ANDROID.DEBUG 2023/09/8, Add for upgard stanvbk
+ro.oplus.network.stanvbk.update    u:object_r:exported_system_prop:s0
+#endif OPLUS_FEATURE_OTA
+
+#ifdef OPLUS_FEATURE_TANGO_TRANSLATOR
+tango. u:object_r:tango_prop:s0
+#endif /* OPLUS_FEATURE_TANGO_TRANSLATOR */
+
+#ifdef OPLUS_FEATURE_STABILITY
+#Baixue.Xie#BSP.Kernel.stability 2024/01/10, Add for dump_switch
+persist.sys.oplus.dumpswitch u:object_r:system_oplus_dump_switch_prop:s0
+#endif /*OPLUS_FEATURE_STABILITY*/
+
+#line 1 "out/soong/.intermediates/system/sepolicy/contexts/system_ext_property_contexts/android_common/qssi/newline"
+

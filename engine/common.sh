@@ -14,10 +14,21 @@ neptune_die() {
 # Resolve a partition directory safely.
 patch_partition_root() {
     local partition="$1"
-    local root="${TREE_DIR:?TREE_DIR is not set}/$partition"
+    local base="${TREE_DIR:-${MERGED_ROOT:?TREE_DIR or MERGED_ROOT is not set}}"
+    local mapped root
 
     [[ "$partition" =~ ^[a-zA-Z0-9_]+$ ]] ||
         neptune_die "Invalid partition name: $partition"
+
+    if declare -p PARTITION_MAP >/dev/null 2>&1 && [[ -n "${PARTITION_MAP[$partition]:-}" ]]; then
+        mapped="${PARTITION_MAP[$partition]}"
+        if [[ -d "$base/$mapped" ]]; then
+            printf '%s\n' "$base/$mapped"
+            return 0
+        fi
+    fi
+
+    root="$base/$partition"
 
     [[ -d "$root" ]] ||
         neptune_die "Partition tree does not exist: $root"

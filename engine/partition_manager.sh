@@ -5,6 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(cd "$SCRIPT_DIR/.." && pwd)"
 
 source "$PROJECT_DIR/config/device.conf"
+source "$PROJECT_DIR/config/partitions.conf"
 source "$PROJECT_DIR/config/merge.conf"
 source "$PROJECT_DIR/engine/common.sh"
 
@@ -12,6 +13,7 @@ PARTITION_DIR="$WORKSPACE/partitions"
 MOUNT_DIR="${MOUNT_DIR:-$WORKSPACE/mounts}"
 RAW_IMAGE_DIR="${RAW_IMAGE_DIR:-$WORKSPACE/raw_images}"
 MANIFEST="$WORKSPACE/partition-merge-manifest.txt"
+MERGE_MARKER="$WORKSPACE/trees/.neptune-merge-complete"
 
 mkdir -p "$PARTITION_DIR" "$MOUNT_DIR" "$RAW_IMAGE_DIR"
 mkdir -p "$MERGED_ROOT"
@@ -223,7 +225,10 @@ extract_partition() {
     # Inspect the ACTUAL copied destination.
     neptune_log "Inspecting extracted destination: /$destination_relative"
 
-    if sudo find "$destination" -mindepth 1 -print -quit | grep -q .; then
+    local has_files
+    has_files="$(sudo find "$destination" -mindepth 1 -print -quit)"
+
+    if [[ -n "$has_files" ]]; then
         neptune_log "Extracted partition contains data:"
         sudo tree -L 2 -a "$destination" | sed -n '1,60p'
     else
@@ -234,7 +239,8 @@ extract_partition() {
 
     neptune_log "Finished $name"
 }
-    write_manifest() {
+
+write_manifest() {
     {
         echo "NeptuneOS Partition Merge Manifest"
         echo "Device: $DEVICE_CODENAME"
@@ -257,19 +263,45 @@ extract_partition() {
 
     } > "$MANIFEST"
 }
+verify_merged_destinations() {
+    local name destination_relative destination has_files
+
+    for name in "${PARTITION_ORDER[@]}"; do
+        destination_relative="${PARTITION_MAP[$name]:-}"
+        [[ -n "$destination_relative" ]] ||
+            die "No destination configured for $name"
+
+        destination="$MERGED_ROOT/$destination_relative"
+        [[ -d "$destination" ]] || return 1
+
+        has_files="$(sudo find "$destination" -mindepth 1 -print -quit)"
+        [[ -n "$has_files" ]] || return 1
+    done
+}
+
 main() {
     require_tools
 
     [[ -d "$PARTITION_DIR" ]] ||
         die "Partition directory does not exist: $PARTITION_DIR"
 
+    if [[ "${FORCE_MERGE:-false}" != "true" ]] &&
+       [[ -f "$MERGE_MARKER" && -s "$MANIFEST" ]] &&
+       [[ ! "$PARTITION_DIR/.neptune-extraction-complete" -nt "$MERGE_MARKER" ]] &&
+       verify_merged_destinations; then
+        neptune_log "Verified existing partition merge at $MERGED_ROOT"
+        neptune_log "Skipping partition merge."
+        return 0
+    fi
+
     neptune_log "Starting partition merge"
     neptune_log "Source: $PARTITION_DIR"
     neptune_log "Destination: $MERGED_ROOT"
 
     # Start with a clean output tree. Never delete source partition images.
+    rm -f -- "$MERGE_MARKER"
     if [[ -d "$MERGED_ROOT" ]]; then
-        rm -rf "$MERGED_ROOT"
+        sudo rm -rf -- "$MERGED_ROOT"
     fi
 
     mkdir -p "$MERGED_ROOT"
@@ -282,7 +314,11 @@ main() {
         extract_partition "$name" "$destination"
     done
 
+    verify_merged_destinations ||
+        die "Merged destination verification failed"
+
     write_manifest
+    touch "$MERGE_MARKER"
 
     neptune_log "Partition merge completed successfully"
     neptune_log "Final filesystem root: $MERGED_ROOT"
