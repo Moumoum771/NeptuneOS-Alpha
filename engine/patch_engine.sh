@@ -64,6 +64,23 @@ resolve_selinux_for_target() {
                 return 0
             fi
         fi
+
+        if [[ "$parent" == "$TREE_DIR" && -d "$TREE_DIR/system" ]]; then
+            ctx="$(read_selinux_xattr "$TREE_DIR/system")"
+            if [[ -n "$ctx" ]]; then
+                printf '%s\n' "$ctx"
+                return 0
+            fi
+        fi
+
+        sibling="$(sudo find "$parent" -mindepth 1 -maxdepth 1 -print -quit)"
+        if [[ -n "$sibling" ]]; then
+            ctx="$(read_selinux_xattr "$sibling")"
+            if [[ -n "$ctx" ]]; then
+                printf '%s\n' "$ctx"
+                return 0
+            fi
+        fi
     fi
 
     # 3. Walk up parent directories within TREE_DIR
