@@ -67,6 +67,7 @@ jobs:
             android-sdk-libsparse-utils \
             lz4 \
             liblzma-dev \
+            xz-utils \
             e2fsprogs
 
       - name: Make scripts executable
