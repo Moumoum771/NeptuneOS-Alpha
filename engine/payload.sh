@@ -119,12 +119,15 @@ mkdir -p "$STAGING_DIR"
 # --------------------------------------------------
 
 log "Starting full partition extraction..."
-log "This can take some time. Please wait."
+log "This can take some time. Output logged to $PAYLOAD_DIR/payload-dumper.log"
 
-payload-dumper-go \
+if ! payload-dumper-go \
     -c "$WORKERS" \
     -o "$STAGING_DIR" \
-    "$OTA_ZIP"
+    "$OTA_ZIP" >"$PAYLOAD_DIR/payload-dumper.log" 2>&1; then
+    tail -n 50 "$PAYLOAD_DIR/payload-dumper.log" >&2 || true
+    fail "payload-dumper-go failed. See $PAYLOAD_DIR/payload-dumper.log"
+fi
 
 log "Payload dumper exited successfully."
 

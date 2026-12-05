@@ -99,6 +99,37 @@ resolve_selinux_for_target() {
     return 1
 }
 
+resolve_overlay_target() {
+    local rel="$1"
+    local cur="$TREE_DIR"
+    local part link_val resolved
+    local IFS='/'
+
+    for part in $rel; do
+        [[ -n "$part" ]] || continue
+        cur="$cur/$part"
+
+        # Follow symlinks within the Android root (including absolute symlinks like /system/etc)
+        local hops=0
+        while [[ -L "$cur" ]] && (( hops < 8 )); do
+            link_val="$(readlink "$cur")"
+            if [[ "$link_val" == /* ]]; then
+                if [[ -e "$TREE_DIR/system$link_val" ]]; then
+                    cur="$TREE_DIR/system$link_val"
+                else
+                    cur="$TREE_DIR$link_val"
+                fi
+            else
+                resolved="$(dirname "$cur")/$link_val"
+                cur="$resolved"
+            fi
+            hops=$((hops + 1))
+        done
+    done
+
+    printf '%s\n' "$cur"
+}
+
 apply_overlay_directory() {
     local overlay_dir="$1"
     local rel src target ctx mode link_target
@@ -123,9 +154,9 @@ apply_overlay_directory() {
 
     for src in "${items[@]}"; do
         rel="${src#"$overlay_dir"/}"
-        target="$TREE_DIR/$rel"
 
         if [[ -d "$src" && ! -L "$src" ]]; then
+            target="$(resolve_overlay_target "$rel")"
             if [[ ! -d "$target" ]]; then
                 ctx="$(resolve_selinux_for_target "$target")" ||
                     neptune_die "Cannot determine security.selinux context for new directory: /$rel"
@@ -134,6 +165,8 @@ apply_overlay_directory() {
                 log "Overlay mkdir: /$rel ($ctx)"
             fi
         elif [[ -L "$src" ]]; then
+            target="$(resolve_overlay_target "$(dirname "$rel")")/$(basename "$rel")"
+            [[ "$rel" != */* ]] && target="$TREE_DIR/$rel"
             ctx="$(resolve_selinux_for_target "$target")" ||
                 neptune_die "Cannot determine security.selinux context for symlink: /$rel"
             link_target="$(readlink "$src")"
@@ -143,6 +176,8 @@ apply_overlay_directory() {
             log "Overlay symlink: /$rel -> $link_target ($ctx)"
             APPLIED_PATCHES=$((APPLIED_PATCHES + 1))
         elif [[ -f "$src" ]]; then
+            target="$(resolve_overlay_target "$(dirname "$rel")")/$(basename "$rel")"
+            [[ "$rel" != */* ]] && target="$TREE_DIR/$rel"
             ctx="$(resolve_selinux_for_target "$target")" ||
                 neptune_die "Cannot determine security.selinux context for file: /$rel"
             mode="0644"
