@@ -31,7 +31,11 @@ jobs:
       # Free disk space
       - name: Free disk space (1/3)
         run: |
+<<<<<<< HEAD
           sudo rm -rf \
+=======
+            sudo rm -rf
+>>>>>>> 9c20c9980bc475023255fc960eb4a1939a52133b
             /usr/share/dotnet \
             /usr/local/lib/android \
             /opt/ghc \
