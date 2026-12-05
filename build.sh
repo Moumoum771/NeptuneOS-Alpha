@@ -29,10 +29,11 @@ verify_dependencies() {
         mount
         umount
         blkid
+        getfattr
+        setfattr
         zip
         unzip
         curl
-        jq
         sha256sum
         tree
     )

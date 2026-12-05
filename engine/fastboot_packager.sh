@@ -128,7 +128,8 @@ main() {
 
     if [[ "${FORCE_FASTBOOT_PACKAGE:-false}" != "true" ]] &&
        [[ -f "$COMPLETE_MARKER" && -s "$OUT_ZIP" && -s "${OUT_ZIP}.sha256" ]] &&
-       [[ ! "$SYSTEM_IMG" -nt "$COMPLETE_MARKER" ]]; then
+       [[ ! "$SYSTEM_IMG" -nt "$COMPLETE_MARKER" ]] &&
+       [[ ! "$OTA_PARTITION_DIR/vendor.img" -nt "$COMPLETE_MARKER" ]]; then
         if (cd "$FASTBOOT_OUT_DIR" && sha256sum -c "$(basename "${OUT_ZIP}.sha256")" >/dev/null 2>&1); then
             log "Verified existing Fastboot ZIP: $OUT_ZIP"
             log "Skipping fastboot packaging."

@@ -172,7 +172,8 @@ main() {
 
     if [[ "${FORCE_RECOVERY_PACKAGE:-false}" != "true" ]] &&
        [[ -f "$COMPLETE_MARKER" && -s "$OUT_ZIP" && -s "${OUT_ZIP}.sha256" ]] &&
-       [[ ! "$SYSTEM_IMG" -nt "$COMPLETE_MARKER" ]]; then
+       [[ ! "$SYSTEM_IMG" -nt "$COMPLETE_MARKER" ]] &&
+       [[ ! "$OTA_PARTITION_DIR/vendor.img" -nt "$COMPLETE_MARKER" ]]; then
         if (cd "$RECOVERY_OUT_DIR" && sha256sum -c "$(basename "${OUT_ZIP}.sha256")" >/dev/null 2>&1); then
             log "Verified existing Recovery ZIP: $OUT_ZIP"
             log "Skipping recovery packaging."

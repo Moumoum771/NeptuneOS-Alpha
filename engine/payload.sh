@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
@@ -6,6 +5,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
 source "$PROJECT_DIR/config/device.conf"
+source "$PROJECT_DIR/config/partitions.conf"
 
 OTA_ZIP="$WORKSPACE/downloads/coloros_ota.zip"
 PAYLOAD_DIR="$WORKSPACE/payload"
@@ -27,26 +27,15 @@ fail() {
 }
 
 verify_required_images() {
+    local directory="$1"
     local partition
-
-    local required=(
-        system
-        system_ext
-        product
-        vendor
-        odm
-        boot
-        init_boot
-        vendor_boot
-        recovery
-        dtbo
-        vbmeta
-        vbmeta_system
-        vbmeta_vendor
-    )
+    # The merge consumes every PARTITION_ORDER image; packaging additionally
+    # flashes vendor.img. Boot/firmware images are optional: this OTA does not
+    # necessarily ship init_boot/recovery/vendor_boot.
+    local required=("${PARTITION_ORDER[@]}" vendor)
 
     for partition in "${required[@]}"; do
-        [[ -s "$1/$partition.img" ]] ||
+        [[ -s "$directory/$partition.img" ]] ||
             fail "Required partition image missing or empty: $partition.img"
     done
 }

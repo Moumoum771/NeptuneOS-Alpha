@@ -41,7 +41,7 @@ trap cleanup_mounts EXIT
 require_tools() {
     local tool
 
-    for tool in mount umount blkid rsync find sort cmp sha256sum; do
+    for tool in mount umount blkid rsync find sort cmp sha256sum getfattr setfattr tree; do
         command -v "$tool" >/dev/null 2>&1 ||
             die "Required tool missing: $tool"
     done
@@ -200,12 +200,14 @@ extract_partition() {
     local display_dest="/$destination_relative"
     [[ "$destination_relative" == "." ]] && display_dest="/"
 
-    if [[ "$destination_relative" != "." && -L "$destination" ]]; then
-        neptune_log "Replacing symlink at $display_dest with directory for $name"
-        sudo rm -f -- "$destination"
+    if [[ "$destination_relative" != "." ]] &&
+       { [[ -L "$destination" ]] || { [[ -e "$destination" ]] && [[ ! -d "$destination" ]]; }; }; then
+        neptune_log "Replacing existing non-directory at $display_dest with directory for $name"
+        sudo rm -rf -- "$destination"
     fi
 
-    mkdir -p "$mountpoint" "$destination"
+    sudo mkdir -p "$mountpoint"
+    sudo mkdir -p "$destination"
 
     case "$filesystem" in
         erofs)
@@ -224,10 +226,13 @@ extract_partition() {
 
     neptune_log "Copying $name -> $display_dest"
 
+    # Merge is additive: conflicts are rejected above, and the destination is
+    # either the freshly-wiped root or a newly-created partition directory.
+    # Never pass --delete here; it could remove content merged by an earlier
+    # partition.
     sudo rsync \
         -aHAX \
         --numeric-ids \
-        --delete-excluded \
         "$mountpoint/" \
         "$destination/"
 
@@ -258,8 +263,9 @@ write_manifest() {
         echo "Partition mappings:"
 
         for name in "${PARTITION_ORDER[@]}"; do
-            printf '%-20s -> /%s\n' \
-                "$name" "${PARTITION_MAP[$name]}"
+            local dest="${PARTITION_MAP[$name]}"
+            [[ "$dest" == "." ]] && dest="(filesystem root)"
+            printf '%-20s -> /%s\n' "$name" "$dest"
         done
 
         echo
@@ -357,6 +363,10 @@ main() {
     fi
 
     mkdir -p "$MERGED_ROOT"
+    # mkfs.erofs derives the image root inode from this directory, so it must be
+    # owned by root just like every other entry in the Android root.
+    sudo chown 0:0 "$MERGED_ROOT"
+    sudo chmod 0755 "$MERGED_ROOT"
 
     for name in "${PARTITION_ORDER[@]}"; do
         destination="${PARTITION_MAP[$name]:-}"

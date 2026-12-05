@@ -29,7 +29,7 @@ fail() {
 
 cleanup() {
     sudo umount "$VERIFY_MOUNT" 2>/dev/null || true
-    rm -f -- "$STAGING_IMG"
+    sudo rm -f -- "$STAGING_IMG"
 }
 
 trap cleanup EXIT
@@ -140,7 +140,9 @@ main() {
         echo
         echo "Included partitions (unified into system.img):"
         for name in "${PARTITION_ORDER[@]}"; do
-            printf '  - %-15s -> /%s\n' "$name" "${PARTITION_MAP[$name]}"
+            local dest="${PARTITION_MAP[$name]}"
+            [[ "$dest" == "." ]] && dest="(filesystem root)"
+            printf '  - %-15s -> /%s\n' "$name" "$dest"
         done
     } > "$IMAGE_MANIFEST"
 

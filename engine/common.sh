@@ -50,10 +50,13 @@ patch_set_prop() {
     root="$(patch_partition_root "$partition")"
     file="$root/$relative_file"
 
+    [[ "$relative_file" != /* && "$relative_file" != *".."* ]] ||
+        neptune_die "Unsafe property path: $relative_file"
+
     [[ -f "$file" ]] ||
         neptune_die "Property file not found: $file"
 
-    python3 - "$file" "$key" "$value" <<'PY'
+    sudo python3 - "$file" "$key" "$value" <<'PY'
 import os
 import sys
 import tempfile
@@ -85,12 +88,38 @@ if not found:
     result.append(replacement)
 
 if result != lines:
+    st = os.stat(path)
+    xattrs = {}
+    try:
+        for name in os.listxattr(path, follow_symlinks=False):
+            try:
+                xattrs[name] = os.getxattr(path, name, follow_symlinks=False)
+            except OSError:
+                pass
+    except OSError:
+        pass
+
     fd, temp = tempfile.mkstemp(dir=os.path.dirname(path))
     try:
         with os.fdopen(fd, "w", encoding="utf-8",
                        errors="surrogateescape", newline="") as f:
             f.writelines(result)
-        os.chmod(temp, os.stat(path).st_mode)
+        os.chmod(temp, st.st_mode)
+        try:
+            os.chown(temp, st.st_uid, st.st_gid)
+        except OSError:
+            pass
+        # A plain temp-file swap would silently drop security.selinux and every
+        # other xattr from the modified property file.
+        for name, data in xattrs.items():
+            try:
+                os.setxattr(temp, name, data, follow_symlinks=False)
+            except OSError as error:
+                print(
+                    f"[NEPTUNE] WARNING: could not restore xattr {name} "
+                    f"on {path}: {error}",
+                    file=sys.stderr,
+                )
         os.replace(temp, path)
     except Exception:
         try:
@@ -116,7 +145,7 @@ patch_remove() {
         neptune_die "Unsafe removal path: $relative_path"
 
     if [[ -e "$target" || -L "$target" ]]; then
-        rm -rf -- "$target"
+        sudo rm -rf -- "$target"
         neptune_log "Removed $partition/$relative_path"
     else
         neptune_log "Already absent: $partition/$relative_path"
@@ -128,7 +157,7 @@ patch_symlink() {
     local partition="$1"
     local target="$2"
     local relative_link="$3"
-    local root link
+    local root link ctx
 
     root="$(patch_partition_root "$partition")"
     link="$root/$relative_link"
@@ -136,7 +165,7 @@ patch_symlink() {
     [[ "$relative_link" != /* && "$relative_link" != *".."* ]] ||
         neptune_die "Unsafe symlink path: $relative_link"
 
-    mkdir -p "$(dirname "$link")"
+    sudo mkdir -p "$(dirname "$link")"
 
     if [[ -L "$link" && "$(readlink "$link")" == "$target" ]]; then
         neptune_log "Symlink already correct: $partition/$relative_link"
@@ -147,7 +176,16 @@ patch_symlink() {
         neptune_die "Refusing to overwrite existing path: $link"
     fi
 
-    ln -s -- "$target" "$link"
+    sudo ln -s -- "$target" "$link"
+    sudo chown -h 0:0 "$link"
+
+    # Filesystem preparation rejects entries without security.selinux, so a
+    # newly-created symlink must get a context as well. Android generally
+    # derives a link's label from its parent directory.
+    ctx="$(sudo getfattr -h -n security.selinux --only-values "$(dirname "$link")" 2>/dev/null | tr -d '\0' || true)"
+    [[ -n "$ctx" ]] || ctx="u:object_r:rootfs:s0"
+    sudo setfattr -h -n security.selinux -v "$ctx" "$link"
+
     neptune_log "Created symlink: $partition/$relative_link -> $target"
 }
 
@@ -164,10 +202,13 @@ patch_chmod() {
     root="$(patch_partition_root "$partition")"
     target="$root/$relative_path"
 
+    [[ "$relative_path" != /* && "$relative_path" != *".."* ]] ||
+        neptune_die "Unsafe chmod path: $relative_path"
+
     [[ -e "$target" || -L "$target" ]] ||
         neptune_die "Cannot chmod missing path: $target"
 
-    chmod "$mode" "$target"
+    sudo chmod "$mode" "$target"
     neptune_log "Changed mode to $mode: $partition/$relative_path"
 }
 

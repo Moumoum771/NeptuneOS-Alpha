@@ -99,6 +99,31 @@ resolve_selinux_for_target() {
     return 1
 }
 
+# Git records the executable bit even on Windows, where every file looks
+# executable on the /mnt/<drive> mount. Prefer the index so local builds and CI
+# produce the same mode; fall back to the filesystem for untracked files.
+overlay_file_mode() {
+    local src="$1"
+    local rel="${src#"$PROJECT_DIR"/}"
+    local entry mode
+
+    if command -v git >/dev/null 2>&1 &&
+       entry="$(git -C "$PROJECT_DIR" ls-files --stage -- "$rel" 2>/dev/null)" &&
+       [[ -n "$entry" ]]; then
+        mode="${entry%% *}"
+        case "$mode" in
+            100755) printf '0755\n'; return 0 ;;
+            100644) printf '0644\n'; return 0 ;;
+        esac
+    fi
+
+    if [[ -x "$src" ]]; then
+        printf '0755\n'
+    else
+        printf '0644\n'
+    fi
+}
+
 resolve_overlay_target() {
     local rel="$1"
     local cur="$TREE_DIR"
@@ -128,7 +153,7 @@ resolve_overlay_target() {
 
 apply_overlay_directory() {
     local overlay_dir="$1"
-    local rel src target ctx mode link_target
+    local rel src target ctx mode link_target existing
     local items=()
 
     [[ -d "$overlay_dir" ]] || return 0
@@ -166,6 +191,16 @@ apply_overlay_directory() {
             ctx="$(resolve_selinux_for_target "$target")" ||
                 neptune_die "Cannot determine security.selinux context for symlink: /$rel"
             link_target="$(readlink "$src")"
+
+            # ln -sfn would create the link *inside* an existing real directory.
+            # Only replace an empty directory; never silently nest the link.
+            if [[ -d "$target" && ! -L "$target" ]]; then
+                existing="$(sudo find "$target" -mindepth 1 -print -quit)"
+                [[ -z "$existing" ]] ||
+                    neptune_die "Cannot replace non-empty directory /$rel with a symlink"
+                sudo rmdir "$target"
+            fi
+
             sudo ln -sfn "$link_target" "$target"
             sudo chown -h 0:0 "$target"
             sudo setfattr -h -n security.selinux -v "$ctx" "$target"
@@ -176,8 +211,7 @@ apply_overlay_directory() {
             [[ "$rel" != */* ]] && target="$TREE_DIR/$rel"
             ctx="$(resolve_selinux_for_target "$target")" ||
                 neptune_die "Cannot determine security.selinux context for file: /$rel"
-            mode="0644"
-            [[ -x "$src" ]] && mode="0755"
+            mode="$(overlay_file_mode "$src")"
             sudo install -o 0 -g 0 -m "$mode" "$src" "$target"
             sudo setfattr -n security.selinux -v "$ctx" "$target"
             log "Overlay file: /$rel ($mode, $ctx)"
@@ -226,6 +260,22 @@ log "Merged root: $TREE_DIR"
 
 [[ -d "$TREE_DIR" ]] ||
     neptune_die "Merged root directory is missing: $TREE_DIR"
+
+# Fail early if a large overlay binary was committed through Git LFS but the
+# pointer file was checked out instead of the object (CI must use lfs: true).
+verify_overlay_sources() {
+    local file header
+
+    while IFS= read -r -d '' file; do
+        header="$(head -c 64 "$file" 2>/dev/null || true)"
+        if [[ "$header" == "version https://git-lfs.github.com/spec/v1"* ]]; then
+            neptune_die "Git LFS object was not fetched: ${file#"$PROJECT_DIR"/} (run 'git lfs pull')"
+        fi
+    done < <(find "$COMMON_PATCH_DIR" "$DEVICE_PATCH_DIR" \
+        -type f -path '*/overlay/*' -print0 2>/dev/null)
+}
+
+verify_overlay_sources
 
 log "Checking common patches..."
 run_patch_directory "$COMMON_PATCH_DIR"
