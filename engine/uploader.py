@@ -14,6 +14,24 @@ from pathlib import Path
 GOFILE_UPLOAD_URL = "https://upload.gofile.io/uploadfile"
 GOFILE_SERVERS_URL = "https://api.gofile.io/servers"
 
+# GoFile's automatic upload router can answer 500 "Error selecting upload
+# server" while the direct storage hosts keep working. The /servers endpoint
+# now often returns noServer, so keep explicit store hosts as the primary
+# fallback, then the global/regional routers as a last resort.
+GOFILE_UPLOAD_STORES = tuple(
+    f"https://store{index}.gofile.io/uploadfile" for index in range(1, 5)
+)
+GOFILE_UPLOAD_REGIONS = (
+    "https://upload-na-phx.gofile.io/uploadfile",
+    "https://upload-na-nyc.gofile.io/uploadfile",
+    "https://upload-eu-par.gofile.io/uploadfile",
+    "https://upload-ap-sgp.gofile.io/uploadfile",
+    "https://upload-ap-hkg.gofile.io/uploadfile",
+    "https://upload-ap-tyo.gofile.io/uploadfile",
+    "https://upload-ap-syd.gofile.io/uploadfile",
+    "https://upload-sa-sao.gofile.io/uploadfile",
+)
+
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -26,19 +44,45 @@ def sha256_file(path: Path) -> str:
     return h.hexdigest()
 
 
-def select_upload_url() -> str:
-    """Query GoFile servers endpoint if available, falling back to global upload URL."""
+def upload_urls() -> list[str]:
+    """Return upload endpoints in the order they should be tried.
+
+    The /servers endpoint is deprecated and may answer ``noServer`` even when
+    uploads work, so always fall back to direct store hosts, then the global
+    and pinned regional routers.
+    """
+    urls: list[str] = []
+
+    override = os.environ.get("GOFILE_UPLOAD_URL")
+    if override:
+        urls.append(override)
+
     try:
         req = urllib.request.Request(GOFILE_SERVERS_URL, method="GET")
         with urllib.request.urlopen(req, timeout=15) as resp:
             payload = json.loads(resp.read().decode("utf-8"))
         if payload.get("status") == "ok":
-            servers = payload.get("data", {}).get("servers", [])
-            if servers and servers[0].get("name"):
-                return f"https://{servers[0]['name']}.gofile.io/uploadfile"
+            data = payload.get("data", {})
+            servers = data.get("servers") or data.get("serversAllZone") or []
+            for server in servers:
+                name = server.get("name") if isinstance(server, dict) else None
+                if name:
+                    url = f"https://{name}.gofile.io/uploadfile"
+                    if url not in urls:
+                        urls.append(url)
+        else:
+            print(
+                f"[UPLOAD] Server lookup returned {payload.get('status')!r}; "
+                "using direct store hosts"
+            )
     except Exception as exc:
-        print(f"[UPLOAD] Server lookup fallback ({exc}); using {GOFILE_UPLOAD_URL}")
-    return GOFILE_UPLOAD_URL
+        print(f"[UPLOAD] Server lookup failed ({exc}); using direct store hosts")
+
+    for url in (*GOFILE_UPLOAD_STORES, GOFILE_UPLOAD_URL, *GOFILE_UPLOAD_REGIONS):
+        if url not in urls:
+            urls.append(url)
+
+    return urls
 
 
 def upload_one_file(
@@ -50,10 +94,13 @@ def upload_one_file(
     if not file_path.is_file() or file_path.stat().st_size == 0:
         raise RuntimeError(f"Release file missing or empty: {file_path}")
 
-    upload_url = select_upload_url()
+    urls = upload_urls()
     last_error = None
 
     for attempt in range(1, max_retries + 1):
+        # Rotate through endpoints: GoFile's auto router may be the only broken
+        # one, and retrying the exact same URL three times cannot recover.
+        upload_url = urls[(attempt - 1) % len(urls)]
         print(
             f"[UPLOAD] Uploading {file_path.name} "
             f"({file_path.stat().st_size / (1024 ** 3):.2f} GiB) "
@@ -82,7 +129,6 @@ def upload_one_file(
             print(f"[UPLOAD] Attempt {attempt} failed: {last_error}", file=sys.stderr)
             if attempt < max_retries:
                 time.sleep(5 * attempt)
-                upload_url = GOFILE_UPLOAD_URL
             continue
 
         try:
