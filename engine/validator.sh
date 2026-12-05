@@ -80,8 +80,12 @@ validate_system_image() {
         [[ -n "$has_files" ]] ||
             fail "Empty directory in system.img: /$dest_rel"
 
-        if [[ "$name" == my_* && -e "$VERIFY_MOUNT/system/$name" ]]; then
-            fail "Invalid layout in system.img: /$name found inside /system/"
+        if [[ "$name" == my_* && -d "$VERIFY_MOUNT/system/$name" && ! -L "$VERIFY_MOUNT/system/$name" ]]; then
+            local nested_files
+            nested_files="$(sudo find "$VERIFY_MOUNT/system/$name" -mindepth 1 -print -quit)"
+            if [[ -n "$nested_files" ]]; then
+                fail "Invalid layout in system.img: non-empty /$name found inside /system/"
+            fi
         fi
     done
 

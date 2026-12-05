@@ -46,11 +46,15 @@ verify_merged_structure() {
             fail "Expected partition destination is empty: /$dest_rel"
     done
 
-    # Verify no my_* partition was accidentally placed inside ROOT/system/
-    local unexpected
+    # Verify no my_* partition contents were accidentally merged inside ROOT/system/
+    # (empty mountpoint directories or symlinks from the original system.img are allowed)
+    local unexpected nested_files
     for name in "${PARTITION_ORDER[@]}"; do
-        if [[ "$name" == my_* && -e "$MERGED_ROOT/system/$name" ]]; then
-            fail "Invalid layout: $name found inside ROOT/system/ (must be directly under ROOT/)"
+        if [[ "$name" == my_* && -d "$MERGED_ROOT/system/$name" && ! -L "$MERGED_ROOT/system/$name" ]]; then
+            nested_files="$(sudo find "$MERGED_ROOT/system/$name" -mindepth 1 -print -quit)"
+            if [[ -n "$nested_files" ]]; then
+                fail "Invalid layout: non-empty $name found inside ROOT/system/ (must be directly under ROOT/)"
+            fi
         fi
     done
 
