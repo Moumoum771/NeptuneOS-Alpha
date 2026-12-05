@@ -77,6 +77,7 @@ jobs:
           chmod +x engine/common.sh
           chmod +x engine/patch_engine.sh
           chmod +x engine/payload.sh
+          chmod +x engine/partition_manager.sh
           
       - name: Set up Go
         uses: actions/setup-go@v6
