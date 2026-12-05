@@ -65,16 +65,17 @@ verify_merged_structure() {
         fi
     done
 
-    # Verify system_ext and product contents are inside ROOT/system/, not directly at ROOT/
-    # (symlinks or empty mountpoint directories from the original system.img are allowed)
+    # Verify system_ext and product at ROOT/ are symlinks to /system/<name>
+    local link_target
     for unexpected in system_ext product; do
-        if [[ -d "$MERGED_ROOT/$unexpected" && ! -L "$MERGED_ROOT/$unexpected" ]]; then
-            nested_files="$(sudo find "$MERGED_ROOT/$unexpected" -mindepth 1 -print -quit)"
-            if [[ -n "$nested_files" ]]; then
-                fail "Invalid layout: non-empty $unexpected found at ROOT/ (must be under ROOT/system/)"
-            fi
-        elif [[ -f "$MERGED_ROOT/$unexpected" ]]; then
-            fail "Invalid layout: file $unexpected found at ROOT/ (must be a directory under ROOT/system/)"
+        if [[ -L "$MERGED_ROOT/$unexpected" ]]; then
+            link_target="$(readlink "$MERGED_ROOT/$unexpected")"
+            [[ "$link_target" == "/system/$unexpected" ]] ||
+                fail "Invalid layout: /$unexpected symlink points to '$link_target' (expected /system/$unexpected)"
+        elif [[ -e "$MERGED_ROOT/$unexpected" ]]; then
+            fail "Invalid layout: /$unexpected must be a symlink to /system/$unexpected"
+        else
+            fail "Invalid layout: missing /$unexpected symlink to /system/$unexpected"
         fi
     done
 }

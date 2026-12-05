@@ -200,6 +200,11 @@ extract_partition() {
     local display_dest="/$destination_relative"
     [[ "$destination_relative" == "." ]] && display_dest="/"
 
+    if [[ "$destination_relative" != "." && -L "$destination" ]]; then
+        neptune_log "Replacing symlink at $display_dest with directory for $name"
+        sudo rm -f -- "$destination"
+    fi
+
     mkdir -p "$mountpoint" "$destination"
 
     case "$filesystem" in
@@ -267,6 +272,49 @@ write_manifest() {
 
     } > "$MANIFEST"
 }
+ensure_root_symlinks() {
+    local part link_path expected_target current_target ctx ref
+
+    for part in system_ext product; do
+        link_path="$MERGED_ROOT/$part"
+        expected_target="/system/$part"
+
+        if [[ -L "$link_path" ]]; then
+            current_target="$(readlink "$link_path")"
+            if [[ "$current_target" == "$expected_target" ]]; then
+                continue
+            fi
+        fi
+
+        ctx=""
+        if [[ -e "$link_path" || -L "$link_path" ]]; then
+            ctx="$(sudo getfattr -h -n security.selinux --only-values "$link_path" 2>/dev/null | tr -d '\0' || true)"
+        fi
+        if [[ -z "$ctx" ]]; then
+            for ref in "$MERGED_ROOT/etc" "$MERGED_ROOT/bin" "$MERGED_ROOT/sdcard"; do
+                if [[ -L "$ref" ]]; then
+                    ctx="$(sudo getfattr -h -n security.selinux --only-values "$ref" 2>/dev/null | tr -d '\0' || true)"
+                    [[ -n "$ctx" ]] && break
+                fi
+            done
+        fi
+        [[ -n "$ctx" ]] || ctx="u:object_r:rootfs:s0"
+
+        if [[ -d "$link_path" && ! -L "$link_path" ]]; then
+            local has_files
+            has_files="$(sudo find "$link_path" -mindepth 1 -print -quit)"
+            [[ -z "$has_files" ]] ||
+                die "Cannot replace non-empty directory /$part with symlink -> $expected_target"
+            sudo rmdir "$link_path"
+        fi
+
+        neptune_log "Creating root symlink: /$part -> $expected_target ($ctx)"
+        sudo ln -sfn "$expected_target" "$link_path"
+        sudo chown -h 0:0 "$link_path"
+        sudo setfattr -h -n security.selinux -v "$ctx" "$link_path"
+    done
+}
+
 verify_merged_destinations() {
     local name destination_relative destination has_files
 
@@ -317,6 +365,8 @@ main() {
 
         extract_partition "$name" "$destination"
     done
+
+    ensure_root_symlinks
 
     verify_merged_destinations ||
         die "Merged destination verification failed"

@@ -94,15 +94,14 @@ validate_system_image() {
     [[ -n "$has_files" ]] ||
         fail "Invalid layout in system.img: /system directory is empty"
 
-    local unexpected
+    local unexpected link_target
     for unexpected in system_ext product; do
-        if [[ -d "$VERIFY_MOUNT/$unexpected" && ! -L "$VERIFY_MOUNT/$unexpected" ]]; then
-            nested_files="$(sudo find "$VERIFY_MOUNT/$unexpected" -mindepth 1 -print -quit)"
-            if [[ -n "$nested_files" ]]; then
-                fail "Invalid layout in system.img: non-empty $unexpected found at / (must be under /system/)"
-            fi
-        elif [[ -f "$VERIFY_MOUNT/$unexpected" ]]; then
-            fail "Invalid layout in system.img: file $unexpected found at / (must be under /system/)"
+        if [[ -L "$VERIFY_MOUNT/$unexpected" ]]; then
+            link_target="$(readlink "$VERIFY_MOUNT/$unexpected")"
+            [[ "$link_target" == "/system/$unexpected" ]] ||
+                fail "Invalid layout in system.img: /$unexpected symlink points to '$link_target' (expected /system/$unexpected)"
+        else
+            fail "Invalid layout in system.img: /$unexpected must be a symlink to /system/$unexpected"
         fi
     done
 
