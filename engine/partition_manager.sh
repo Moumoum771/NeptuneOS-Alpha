@@ -220,6 +220,16 @@ extract_partition() {
         "$mountpoint/" \
         "$destination/"
 
+    # Inspect the ACTUAL copied destination.
+    neptune_log "Inspecting extracted destination: /$destination_relative"
+
+    if sudo find "$destination" -mindepth 1 -print -quit | grep -q .; then
+        neptune_log "Extracted partition contains data:"
+        sudo tree -L 2 -a "$destination" | sed -n '1,60p'
+    else
+        die "Destination is empty after extracting $name"
+    fi
+
     sudo umount "$mountpoint"
 
     neptune_log "Finished $name"
