@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -Eeuo pipefail
 
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_DIR="$(dirname "$SCRIPT_DIR")"
 
@@ -12,6 +13,9 @@ source "$SCRIPT_DIR/common.sh"
 TREE_DIR="${TREE_DIR:-$MERGED_ROOT}"
 COMMON_PATCH_DIR="$PROJECT_DIR/patches/common"
 DEVICE_PATCH_DIR="$PROJECT_DIR/patches/$DEVICE_CODENAME"
+
+sudo chmod +x "$PROJECT_DIR/engine/permissioner.sh"
+sudo "$PROJECT_DIR/engine/permissioner.sh"
 
 export PROJECT_DIR WORKSPACE TREE_DIR MERGED_ROOT
 export DEVICE_NAME DEVICE_CODENAME DEVICE_MODEL
