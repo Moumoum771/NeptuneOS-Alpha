@@ -64,16 +64,19 @@ while IFS= read -r -d '' f; do
         continue
     fi
 
-    # Peek at the first 4 bytes for ELF magic, and first 2 for shebang
-    magic=$(head -c 4 "$f" 2>/dev/null | od -An -tx1 | tr -d ' \n')
-    shebang=$(head -c 2 "$f" 2>/dev/null)
+    # Peek at the first 4 bytes as hex (one subprocess chain, NUL-safe —
+    # od/tr only ever emit printable hex text, never raw bytes, so this
+    # never trips "command substitution: ignored null byte in input").
+    header=$(head -c 4 "$f" 2>/dev/null | od -An -tx1 | tr -d ' \n')
+    # First 2 bytes as hex, for the shebang check: "23" "21" = '#' '!'
+    shebang_hex="${header:0:4}"
 
-    if [ "$magic" = "7f454c46" ]; then
+    if [ "$header" = "7f454c46" ]; then
         # ELF binary -> executable
         chmod 755 "$f"
         EXEC_COUNT=$((EXEC_COUNT + 1))
-    elif [ "$shebang" = "#!" ]; then
-        # Script with shebang -> executable
+    elif [ "$shebang_hex" = "2321" ]; then
+        # Script with shebang (#!) -> executable
         chmod 755 "$f"
         SCRIPT_COUNT=$((SCRIPT_COUNT + 1))
     elif [[ "$rel" == bin/* || "$rel" == */bin/* \
