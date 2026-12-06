@@ -15,7 +15,9 @@ COMMON_PATCH_DIR="$PROJECT_DIR/patches/common"
 DEVICE_PATCH_DIR="$PROJECT_DIR/patches/$DEVICE_CODENAME"
 
 sudo chmod +x "$PROJECT_DIR/engine/permissioner.sh"
-sudo "$PROJECT_DIR/engine/permissioner.sh"
+sudo "$PROJECT_DIR/engine/permissioner.sh" "$DEVICE_PATCH_DIR"
+sudo "$PROJECT_DIR/engine/permissioner.sh" "$TREE_DIR"
+
 
 export PROJECT_DIR WORKSPACE TREE_DIR MERGED_ROOT
 export DEVICE_NAME DEVICE_CODENAME DEVICE_MODEL
