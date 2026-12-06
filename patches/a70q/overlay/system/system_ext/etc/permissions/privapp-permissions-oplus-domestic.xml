@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+ ********************************************************************************
+ ** Copyright (C) 2018-2020 Oplus. All rights reserved.
+ ** All rights reserved.
+ **
+ ** File: - privapp-permission-oplus.xml
+ ** Description:
+ **     Customization of Android privapp-permission-platform.xml
+ **
+ ** Version: 1.0
+ ** Date: 2019-07-18
+ ** Author: sijiaquan@ANDROID.PMS
+ **
+ ** <author>                        <data>       <version>   <desc>
+  ** sijiaquan@ANDROID.PMS       2019-07-18   1.0         Create this file
+ ********************************************************************************/
+  -->
+
+<!--
+This XML file declares which signature|privileged permissions should be granted to privileged
+applications that come with the platform
+This file contains the customization of Android privapp-permission-platform.xml,we should
+not add logic in privapp-permission-platform.xml directly.
+-->
+<permissions>
+    <!--ifdef OPLUS_CTS_BUGFIX -->
+    <!--sam.li@SYSTEM,2021/10/22,add for com.oneplus.camera -->
+    <privapp-permissions package="com.oneplus.camera">
+        <permission name="android.permission.SYSTEM_CAMERA"/>
+    </privapp-permissions>
+
+    <!--W9015978,2025/12/23,add for com.oplus.deepthinker -->
+    <privapp-permissions package="com.oplus.deepthinker">
+        <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE"/>
+    </privapp-permissions>
+    <!--endif OPLUS_CTS_BUGFIX-->
+	
+	<!--80361922,2026/06/12,add for com.android.cellbroadcastreceiver -->
+    <privapp-permissions package="com.android.cellbroadcastreceiver.module">
+        <permission name="android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS"/>
+        <permission name="android.permission.INTERACT_ACROSS_USERS"/>
+        <permission name="android.permission.MANAGE_USERS"/>
+        <permission name="android.permission.STATUS_BAR"/>
+        <permission name="android.permission.MODIFY_PHONE_STATE"/>
+        <permission name="android.permission.MODIFY_CELL_BROADCASTS"/>
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+        <permission name="android.permission.RECEIVE_EMERGENCY_BROADCAST"/>
+        <permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+		<permission name="android.permission.SUBSCRIBE_TO_KEYGUARD_LOCKED_STATE"/>
+    </privapp-permissions>
+	
+	<privapp-permissions package="com.android.cellbroadcastservice">
+        <permission name="android.permission.MODIFY_PHONE_STATE"/>
+        <permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+        <permission name="android.permission.RECEIVE_EMERGENCY_BROADCAST"/>
+        <permission name="android.permission.MANAGE_USERS"/>
+    </privapp-permissions>
+	<!--end add-->
+</permissions>

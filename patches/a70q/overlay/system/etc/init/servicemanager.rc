@@ -1,0 +1,18 @@
+service servicemanager /system/bin/servicemanager
+    class core animation
+    user system
+    group system readproc
+    file /dev/kmsg w
+    onrestart setprop servicemanager.ready false
+#ifdef OPLUS_BUG_STABILITY
+#Zhen.Yang@ANDROID.STABILITY, 2024/05/13, add artd service for alm id:7223578
+    onrestart restart --only-if-running artd
+#endif /*OPLUS_BUG_STABILITY*/
+    onrestart restart --only-if-running apexd
+    onrestart restart audioserver
+    onrestart restart gatekeeperd
+    onrestart class_restart --only-enabled main
+    onrestart class_restart --only-enabled hal
+    onrestart class_restart --only-enabled early_hal
+    task_profiles ProcessCapacityHigh
+    shutdown critical

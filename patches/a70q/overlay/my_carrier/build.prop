@@ -1,0 +1,7 @@
+# build prop start
+ro.oplus.image.my_carrier.type=ALLNET_all
+ro.oplus.image.my_carrier.date=2026-08-15 04:09:44
+ro.oplus.image.my_carrier.date.utc=1786738184
+ro.oplus.image.my_carrier.version_name=X00CNQW00
+ro.oplus.pipeline.carrier=ALLNET
+ro.oplus.image.my_carrier.version=17.0.0371.2026081504025039115408.a8620cf9

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<permissions>
+	<privapp-permissions package="com.oplus.metis">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+		<permission name="android.permission.MODIFY_PHONE_STATE"/>
+		<permission name="android.permission.REAL_GET_TASKS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.sceneservice">
+		<permission name="android.permission.SUBSTITUTE_NOTIFICATION_APP_NAME"/>
+		<permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.heytap.market">
+		<permission name="android.permission.SCHEDULE_EXACT_ALARM"/>
+		<permission name="android.permission.INSTALL_PACKAGES"/>
+		<permission name="android.permission.CONNECTIVITY_INTERNAL"/>
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+		<permission name="android.permission.DELETE_PACKAGES"/>
+		<permission name="android.permission.MOUNT_UNMOUNT_FILESYSTEMS"/>
+		<permission name="android.permission.MOVE_PACKAGE"/>
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+		<permission name="android.permission.READ_LOGS"/>
+		<permission name="android.permission.READ_RUNTIME_PROFILES"/>
+		<permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+		<permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+		<permission name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND"/>
+		<permission name="android.permission.FORCE_STOP_PACKAGES"/>
+		<permission name="android.permission.LOADER_USAGE_STATS"/>
+		<permission name="com.android.permission.USE_INSTALLER_V2"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.android.mms">
+		<permission name="android.permission.TURN_SCREEN_ON"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.wallpapers">
+		<permission name="android.permission.READ_WALLPAPER_INTERNAL"/>
+		<permission name="android.permission.SET_WALLPAPER_COMPONENT"/>
+		<permission name="android.permission.CHANGE_CONFIGURATION"/>
+		<permission name="android.permission.BIND_WALLPAPER"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.mediaturbo">
+		<permission name="android.permission.SUBSTITUTE_NOTIFICATION_APP_NAME"/>
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+		<permission name="android.permission.REAL_GET_TASKS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.heytap.mydevices">
+		<permission name="android.permission.REAL_GET_TASKS"/>
+		<permission name="android.permission.BLUETOOTH_PRIVILEGED"/>
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+		<permission name="android.permission.MODIFY_PHONE_STATE"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.screenrecorder">
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+		<permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.translate.engine">
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+		<permission name="android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT"/>
+		<permission name="android.permission.CAPTURE_AUDIO_OUTPUT"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.screenrecorder">
+		<permission name="android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.phonemanager">
+		<permission name="android.permission.CONTROL_INCALL_EXPERIENCE"/>
+		<permission name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND"/>
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+		<permission name="android.permission.FORCE_STOP_PACKAGES"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.lockassistant">
+		<permission name="android.permission.STATUS_BAR"/>
+		<permission name="android.permission.MODIFY_PHONE_STATE"/>
+		<permission name="android.permission.CALL_PRIVILEGED"/>
+		<permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+		<permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+		<permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+		<permission name="android.permission.TETHER_PRIVILEGED"/>
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+		<permission name="android.permission.MANAGE_USERS"/>
+		<permission name="android.permission.SCHEDULE_EXACT_ALARM"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.remoteguardservice">
+		<permission name="com.oplus.permission.safe.APP_MANAGER"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.remoteguardservice">
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+		<permission name="com.oplus.permission.safe.APP_MANAGER"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.wallpapers">
+		<permission name="android.permission.BIND_WALLPAPER"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.appdetail">
+		<permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.android.contacts">
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.gallery3d">
+		<permission name="android.permission.GET_APP_OPS_STATS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.dmp">
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+		<permission name="android.permission.MANAGE_USERS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.linker">
+		<permission name="android.permission.BLUETOOTH_PRIVILEGED"/>
+		<permission name="android.permission.WRITE_SECURE_SETTINGS"/>
+		<permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+		<permission name="android.permission.MODIFY_PHONE_STATE"/>
+		<permission name="android.permission.LOCAL_MAC_ADDRESS"/>
+		<permission name="android.permission.STATUS_BAR"/>
+		<permission name="android.permission.TETHER_PRIVILEGED"/>
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+		<permission name="android.permission.START_FOREGROUND_SERVICES_FROM_BACKGROUND"/>
+		<permission name="android.permission.OVERRIDE_WIFI_CONFIG"/>
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+		<permission name="android.permission.READ_WALLPAPER_INTERNAL"/>
+		<permission name="android.permission.PROVIDE_TRUST_AGENT"/>
+		<permission name="android.permission.TURN_SCREEN_ON"/>
+		<permission name="android.permission.SUBSCRIBE_TO_KEYGUARD_LOCKED_STATE"/>
+		<permission name="android.permission.MEDIA_CONTENT_CONTROL"/>
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.games">
+		<permission name="android.permission.BIND_APPWIDGET"/>
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+		<permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+		<permission name="android.permission.FORCE_STOP_PACKAGES"/>
+		<permission name="android.permission.SCHEDULE_EXACT_ALARM"/>
+		<permission name="android.permission.LOCAL_MAC_ADDRESS"/>
+		<permission name="android.permission.BATTERY_STATS"/>
+		<permission name="android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT"/>
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.cast">
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+		<permission name="android.permission.CAPTURE_VOICE_COMMUNICATION_OUTPUT"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.assistantscreen">
+		<permission name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.heytap.accessory">
+		<permission name="android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS"/>
+		<permission name="android.permission.MANAGE_USB"/>
+		<permission name="android.permission.ACCESS_LOCAL_NETWORK"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.os.callservice">
+		<permission name="android.permission.READ_PRECISE_PHONE_STATE"/>
+		<permission name="android.permission.INTERACT_ACROSS_USERS"/>
+		<permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+		<permission name="android.permission.CHANGE_DEVICE_IDLE_TEMP_WHITELIST"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.ovoicemanager.wakeup">
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.sceneservice">
+		<permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.sceneservice">
+		<permission name="android.permission.MANAGE_EXTERNAL_STORAGE"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.engineernetwork">
+		<permission name="android.permission.REBOOT"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.phonemanager">
+		<permission name="android.permission.FORCE_STOP_PACKAGES"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.phonemanager">
+		<permission name="android.permission.WATCH_APPOPS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.heytap.market">
+		<permission name="android.permission.BATTERY_STATS"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.coloros.gamesettings">
+		<permission name="android.permission.MODIFY_AUDIO_ROUTING"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.aicall">
+		<permission name="android.permission.CAPTURE_AUDIO_OUTPUT"/>
+		<permission name="android.permission.START_ACTIVITIES_FROM_BACKGROUND"/>
+		<permission name="android.permission.MODIFY_PHONE_STATE"/>
+		<permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+	</privapp-permissions>
+	<privapp-permissions package="com.oplus.framework.network.drs">
+		<permission name="android.permission.READ_PRIVILEGED_PHONE_STATE"/>
+		<permission name="android.permission.PACKAGE_USAGE_STATS"/>
+	</privapp-permissions>
+</permissions>
+<!-- Timestamp 2026-07-28T18:47:13 #1582873 -->

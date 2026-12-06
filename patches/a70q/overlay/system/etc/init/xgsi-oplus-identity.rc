@@ -1,0 +1,9 @@
+service xgsi_oplus_identity /system/bin/sh /system/etc/init/xgsi-oplus-identity.sh
+    class core
+    user root
+    group root system
+    oneshot
+    disabled
+
+on early-init
+    exec -- /system/bin/sh /system/etc/init/xgsi-oplus-identity.sh

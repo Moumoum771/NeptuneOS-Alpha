@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+	<packages>
+		<package>com.android.launcher</package>
+		<package>com.android.systemui</package>
+		<package check-path="true">com.heytap.accessory</package>
+		<package check-path="true">com.oplus.pantanal.ums</package>
+		<package check-path="true">com.oplus.metis</package>
+		<package check-path="true">com.heytap.mcs</package>
+		<package>com.oplus.gesture</package>
+		<package check-path="true">com.opos.ads</package>
+		<package check-path="true">com.oplus.deepthinker</package>
+		<package check-path="true">com.oplus.battery</package>
+		<package>com.oplus.midas</package>
+		<package check-path="true">com.coloros.smartsidebar</package>
+		<package>com.oplus.location</package>
+		<package check-path="true">com.oplus.statistics.rom</package>
+		<package check-path="true">com.heytap.openid</package>
+		<package>com.oplus.blur</package>
+		<package>com.oplus.appplatform</package>
+		<package>com.oplus.exsystemservice</package>
+		<package>com.oplus.subsys</package>
+		<package check-path="true">com.oplus.athena</package>
+		<package>com.oplus.persist.multimedia</package>
+		<package>com.oplus.olc</package>
+		<package>com.oplus.nhs</package>
+		<package>com.oplus.nas</package>
+		<package>com.android.phone</package>
+		<package>com.android.nfc</package>
+		<package>com.android.networkstack.process</package>
+		<package>com.android.se</package>
+		<!-- 设置 -->
+		<package>com.android.settings</package>
+		<!-- 相册 -->
+		<package check-path="true">com.coloros.gallery3d</package>
+		<!-- 软件商店 -->
+		<package check-path="true">com.heytap.market</package>
+		<!-- 主题商店 -->
+		<package check-path="true">com.heytap.themestore</package>
+		<!-- 今日头条 -->
+		<package>com.ss.android.article.news</package>
+		<!-- 抖音 -->
+		<package>com.ss.android.ugc.aweme</package>
+		<!-- 微信 -->
+		<package>com.tencent.mm</package>
+		<!-- 淘宝 -->
+		<package>com.taobao.taobao</package>
+		<!-- 支付宝 -->
+		<package>com.eg.android.AlipayGphone</package>
+		<!-- 小红书 -->
+		<package>com.xingin.xhs</package>
+		<!-- 高德地图 -->
+		<package>com.autonavi.minimap</package>
+		<!-- 百度地图 -->
+		<package>com.baidu.BaiduMap</package>
+		<!-- 微博 -->
+		<package>com.sina.weibo</package>
+		<!-- 爱奇艺 -->
+		<package>com.qiyi.video</package>
+		<!-- 拼多多 -->
+		<package>com.xunmeng.pinduoduo</package>
+	</packages>
+</config>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<extend_features>
+	<app_feature name="com.android.systemui.keyguard_show_pinpukremains"/>
+	<app_feature name="com.oplus.cota.query_enterprise" args="boolean:true"/>
+</extend_features>
+<!-- Timestamp 2026-05-19T14:03:26 #1475437 -->

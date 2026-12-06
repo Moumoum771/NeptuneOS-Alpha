@@ -1,0 +1,18 @@
+service xgsi_ueventd /system/bin/sh /system/etc/init/xgsi-ueventd.sh
+    class core
+    user root
+    group root system
+    oneshot
+    disabled
+
+on early-init
+    exec -- /system/bin/sh /system/etc/init/xgsi-ueventd.sh dev-only
+
+on init
+    start xgsi_ueventd
+
+on post-fs
+    start xgsi_ueventd
+
+on boot
+    start xgsi_ueventd

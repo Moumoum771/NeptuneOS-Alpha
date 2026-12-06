@@ -1,0 +1,6 @@
+# build prop start
+ro.oplus.image.my_engineering.date=2026-09-13 00:59:52
+ro.oplus.image.my_engineering.date.utc=1789232392
+persist.vendor.oplus.radio.rpcreleasever = PKG_V1.9_AMT_20240726155322_O_24002_NV029_20240907112452.pkg
+ro.oplus.image.my_engineering.type=release
+ro.oplus.image.my_engineering.version=version_stub.25e7ca2c
